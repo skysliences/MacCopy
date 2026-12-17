@@ -3,7 +3,7 @@ import Defaults
 import Fuse
 
 class Search {
-  enum Mode: String, CaseIterable, Identifiable, CustomStringConvertible, Defaults.Serializable {
+  nonisolated enum Mode: String, Sendable, CaseIterable, Identifiable, CustomStringConvertible, Defaults.Serializable {
     case exact
     case fuzzy
     case regexp
@@ -33,101 +33,75 @@ class Search {
 
   typealias Searchable = HistoryItemDecorator
 
-  private let fuse = Fuse(threshold: 0.7) // threshold found by trial-and-error
-  private let fuzzySearchLimit = 5_000
+  /// The same matcher verifies SQLite candidates and computes highlights.
+  /// A mixed search falls back only when the preceding pass found nothing.
+  nonisolated struct Matcher {
+    let query: String
+    let mode: Mode
+    private let fuse: Fuse
+    private let pattern: Fuse.Pattern?
+
+    init(query: String, mode: Mode) {
+      self.query = query
+      self.mode = mode
+      fuse = Fuse(threshold: 0.7)
+      pattern = mode == .fuzzy && query.count <= 32 ? fuse.createPattern(from: query) : nil
+    }
+
+    struct Match {
+      var score: Double?
+      var ranges: [Range<String.Index>]
+    }
+
+    func match(_ text: String) -> Match? {
+      if mode == .fuzzy, let pattern {
+        // Fuse penalizes the distance from the beginning of a string. Check
+        // long text in overlapping windows, including the very last one.
+        if text.utf8.count > 5_000, let range = text.range(of: query, options: .caseInsensitive) {
+          return Match(score: 0, ranges: [range])
+        }
+        var start = text.startIndex
+        let long = text.utf8.count > 5_000
+        let engine = long ? Fuse(distance: 10_000, threshold: 0.7) : fuse
+        while start < text.endIndex && !Task.isCancelled {
+          let end = text.index(start, offsetBy: 5_000, limitedBy: text.endIndex) ?? text.endIndex
+          if let result = engine.search(pattern, in: String(text[start..<end])) {
+            let ranges: [Range<String.Index>] = result.ranges.compactMap { range in
+              guard let lower = text.index(start, offsetBy: range.lowerBound, limitedBy: end),
+                    let upper = text.index(start, offsetBy: range.upperBound + 1, limitedBy: end)
+              else { return nil }
+              return lower..<upper
+            }
+            return Match(score: result.score, ranges: ranges)
+          }
+          guard end != text.endIndex else { break }
+          start = text.index(end, offsetBy: -64)
+        }
+        return nil
+      }
+
+      let options: NSString.CompareOptions = mode == .regexp ? .regularExpression : .caseInsensitive
+      guard let range = text.range(of: query, options: options) else { return nil }
+      return Match(ranges: [range])
+    }
+  }
 
   func search(string: String, within: [Searchable]) -> [SearchResult] {
-    guard !string.isEmpty else {
-      return within.map { SearchResult(object: $0) }
+    guard !string.isEmpty else { return within.map { SearchResult(object: $0) } }
+    for mode in Defaults[.searchMode].passes {
+      let matcher = Matcher(query: string, mode: mode)
+      let results = within.compactMap { item -> SearchResult? in
+        guard let match = matcher.match(item.title) else { return nil }
+        return SearchResult(score: match.score, object: item, ranges: match.ranges)
+      }
+      if !results.isEmpty {
+        return mode == .fuzzy ? results.sorted { ($0.score ?? 0) < ($1.score ?? 0) } : results
+      }
     }
-
-    switch Defaults[.searchMode] {
-    case .mixed:
-      return mixedSearch(string: string, within: within)
-    case .regexp:
-      return simpleSearch(string: string, within: within, options: .regularExpression)
-    case .fuzzy:
-      return fuzzySearch(string: string, within: within)
-    default:
-      return simpleSearch(string: string, within: within, options: .caseInsensitive)
-    }
-  }
-
-  private func fuzzySearch(string: String, within: [Searchable]) -> [SearchResult] {
-    let pattern = fuse.createPattern(from: string)
-    let searchResults: [SearchResult] = within.compactMap { item in
-      fuzzySearch(for: pattern, in: item.title, of: item)
-    }
-    let sortedResults = searchResults.sorted(by: { ($0.score ?? 0) < ($1.score ?? 0) })
-    return sortedResults
-  }
-
-  private func fuzzySearch(
-    for pattern: Fuse.Pattern?,
-    in searchString: String,
-    of item: Searchable
-  ) -> SearchResult? {
-    var searchString = searchString
-    if searchString.count > fuzzySearchLimit {
-      // shortcut to avoid slow search
-      let stopIndex = searchString.index(searchString.startIndex, offsetBy: fuzzySearchLimit)
-      searchString = "\(searchString[...stopIndex])"
-    }
-
-    if let fuzzyResult = fuse.search(pattern, in: searchString) {
-      return SearchResult(
-        score: fuzzyResult.score,
-        object: item,
-        ranges: fuzzyResult.ranges.map {
-          let startIndex = searchString.startIndex
-          let lowerBound = searchString.index(startIndex, offsetBy: $0.lowerBound)
-          let upperBound = searchString.index(startIndex, offsetBy: $0.upperBound + 1)
-
-          return lowerBound..<upperBound
-        }
-      )
-    } else {
-      return nil
-    }
-  }
-
-  private func simpleSearch(
-    string: String,
-    within: [Searchable],
-    options: NSString.CompareOptions
-  ) -> [SearchResult] {
-    return within.compactMap { simpleSearch(for: string, in: $0.title, of: $0, options: options) }
-  }
-
-  private func simpleSearch(
-    for string: String,
-    in searchString: String,
-    of item: Searchable,
-    options: NSString.CompareOptions
-  ) -> SearchResult? {
-    if let range = searchString.range(of: string, options: options, range: nil, locale: nil) {
-      return SearchResult(object: item, ranges: [range])
-    } else {
-      return nil
-    }
-  }
-
-  private func mixedSearch(string: String, within: [Searchable]) -> [SearchResult] {
-    var results = simpleSearch(string: string, within: within, options: .caseInsensitive)
-    guard results.isEmpty else {
-      return results
-    }
-
-    results = simpleSearch(string: string, within: within, options: .regularExpression)
-    guard results.isEmpty else {
-      return results
-    }
-
-    results = fuzzySearch(string: string, within: within)
-    guard results.isEmpty else {
-      return results
-    }
-
     return []
   }
+}
+
+nonisolated extension Search.Mode {
+  var passes: [Self] { self == .mixed ? [.exact, .regexp, .fuzzy] : [self] }
 }

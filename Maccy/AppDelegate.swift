@@ -1,10 +1,15 @@
 import Defaults
 import KeyboardShortcuts
-import Sparkle
 import SwiftUI
 
 class AppDelegate: NSObject, NSApplicationDelegate {
+  #if DEBUG
   nonisolated static let isTesting = CommandLine.arguments.contains("enable-testing")
+  #else
+  nonisolated static let isTesting = false
+  #endif
+  private var welcomeWindow: NSWindow?
+  private var quittingForSyncChange = false
   var panel: FloatingPanel<ContentView>!
 
   @objc
@@ -30,24 +35,53 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   }
 
   private var isStatusItemDisabled: Bool {
-    Defaults[.ignoreEvents] || Defaults[.enabledPasteboardTypes].isEmpty
+    !Defaults[.captureConsent] || Defaults[.ignoreEvents] || Defaults[.enabledPasteboardTypes].isEmpty
   }
 
   private var statusItemVisibilityObserver: NSKeyValueObservation?
 
-  func applicationWillFinishLaunching(_ notification: Notification) { // swiftlint:disable:this function_body_length
+  func applicationDidFinishLaunching(_ notification: Notification) {
     #if DEBUG
-    if Self.isTesting {
-      SPUUpdater(hostBundle: Bundle.main,
-                 applicationBundle: Bundle.main,
-                 userDriver: SPUStandardUserDriver(hostBundle: Bundle.main, delegate: nil),
-                 delegate: nil)
-      .automaticallyChecksForUpdates = false
-      // Start from a clean slate for the isolated testing preferences.
+    if Self.isTesting || History.isRunningUnitTests {
       UserDefaults.standard.removePersistentDomain(forName: Defaults.Keys.testingSuiteName)
+      Defaults[.captureConsent] = true
+      Defaults[.cloudSyncConsent] = false
+      Defaults[.privacySetupComplete] = true
     }
     #endif
+    guard Defaults[.privacySetupComplete] else {
+      presentWelcome()
+      return
+    }
+    startApplication()
+  }
 
+  private func presentWelcome() {
+    let welcome = PrivacyWelcome { [weak self] capture, cloud in
+      guard let self, welcomeWindow != nil else { return }
+      Defaults[.captureConsent] = capture
+      Defaults[.cloudSyncConsent] = cloud
+      Defaults[.privacySetupComplete] = true
+      welcomeWindow?.close()
+      welcomeWindow = nil
+      startApplication()
+      panel.open(height: AppState.shared.popup.minimumHeight, at: .center)
+    }
+    let window = NSWindow(contentViewController: NSHostingController(rootView: welcome))
+    window.title = "MacCopy"
+    window.styleMask = [.titled, .fullSizeContentView]
+    window.isMovableByWindowBackground = true
+    window.titleVisibility = .hidden
+    window.titlebarAppearsTransparent = true
+    window.isReleasedWhenClosed = false
+    window.center()
+    welcomeWindow = window
+    NSApp.activate()
+    window.makeKeyAndOrderFront(nil)
+  }
+
+  private func startApplication() { // swiftlint:disable:this function_body_length
+    guard panel == nil else { return }
     // Bridge FloatingPanel via AppDelegate.
     AppState.shared.appDelegate = self
 
@@ -104,15 +138,25 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         updateStatusItemAccessibilityLabel()
       }
     }
-  }
 
-  func applicationDidFinishLaunching(_ aNotification: Notification) {
+    Task {
+      for await _ in Defaults.updates(.captureConsent) {
+        statusItem.button?.appearsDisabled = isStatusItemDisabled
+        updateStatusItemAccessibilityLabel()
+      }
+    }
+
     migrateUserDefaults()
     disableUnusedGlobalHotkeys()
+    if Storage.shared.cloudEnabled {
+      NSApplication.shared.registerForRemoteNotifications()
+    }
 
+    let minimumWidth = AppState.shared.preview.minimumContentWidth
+    if Defaults[.windowSize].width < minimumWidth { Defaults[.windowSize].width = minimumWidth }
     panel = FloatingPanel(
       contentRect: NSRect(origin: .zero, size: Defaults[.windowSize]),
-      identifier: Bundle.main.bundleIdentifier ?? "org.p0deje.Maccy",
+      identifier: Bundle.main.bundleIdentifier ?? "io.github.skysliences.maccopy",
       statusBarButton: statusItem.button,
       onClose: { AppState.shared.popup.reset() }
     ) {
@@ -121,14 +165,31 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   }
 
   func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-    panel.toggle(height: AppState.shared.popup.height)
+    if let welcomeWindow {
+      welcomeWindow.makeKeyAndOrderFront(nil)
+    } else if let panel {
+      panel.toggle(height: AppState.shared.popup.height)
+    }
     return true
   }
 
-  func applicationWillTerminate(_ notification: Notification) {
-    if Defaults[.clearOnQuit] {
-      AppState.shared.history.clear()
+  func applySyncChange(enabled: Bool) {
+    Clipboard.shared.stop()
+    Defaults[.cloudSyncConsent] = enabled
+    quittingForSyncChange = true
+    NSApp.terminate(nil)
+  }
+
+  func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+    guard panel != nil, !quittingForSyncChange, Defaults[.clearOnQuit] else { return .terminateNow }
+    let history = AppState.shared.history
+    history.clear()
+    // A queued index deletion must finish before the process exits.
+    Task {
+      await history.finishIndexWrites()
+      sender.reply(toApplicationShouldTerminate: true)
     }
+    return .terminateLater
   }
 
   private func ensureMigration(key: String, _ action: () -> Void) {
@@ -189,10 +250,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
       .intersection(.deviceIndependentFlagsMask)
 
     if modifierFlags.contains(.option) {
-      Defaults[.ignoreEvents].toggle()
-
+      guard Defaults[.captureConsent] else {
+        AppState.shared.openPreferences(privacy: true)
+        return
+      }
       if modifierFlags.contains(.shift) {
-        Defaults[.ignoreOnlyNextEvent] = Defaults[.ignoreEvents]
+        if !Defaults[.ignoreEvents] { Defaults[.ignoreOnlyNextEvent] = true }
+      } else {
+        Defaults[.ignoreOnlyNextEvent] = false
+        Defaults[.ignoreEvents].toggle()
       }
 
       return

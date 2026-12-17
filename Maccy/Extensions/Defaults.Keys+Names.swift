@@ -12,18 +12,23 @@ nonisolated struct StorageType: Sendable {
 
 nonisolated extension Defaults.Keys {
 #if DEBUG
-  // UI Tests bundle preferences
+  // Unit and UI tests must never read or change the user's privacy choices.
   static let testingSuiteName = "\(Bundle.main.bundleIdentifier ?? "org.p0deje.Maccy").uitests"
 
-  // When UI tests run with the `enable-testing` argument, window and pin
-  // preferences are stored in a separate xcuitest bundle
-  nonisolated(unsafe) private static let preferencesSuite: UserDefaults = AppDelegate.isTesting
-    ? (UserDefaults(suiteName: testingSuiteName) ?? .standard)
-    : .standard
+  nonisolated(unsafe) private static let preferencesSuite: UserDefaults = {
+    guard AppDelegate.isTesting || History.isRunningUnitTests else { return .standard }
+    guard let suite = UserDefaults(suiteName: testingSuiteName) else {
+      fatalError("Cannot open isolated test preferences.")
+    }
+    return suite
+  }()
 #else
   nonisolated(unsafe) private static let preferencesSuite: UserDefaults = .standard
 #endif
 
+  static let privacySetupComplete = Key<Bool>("privacySetupComplete", default: false, suite: preferencesSuite)
+  static let captureConsent = Key<Bool>("captureConsent", default: false, suite: preferencesSuite)
+  static let cloudSyncConsent = Key<Bool>("cloudSyncConsent", default: false, suite: preferencesSuite)
   static let clearOnQuit = Key<Bool>("clearOnQuit", default: false, suite: preferencesSuite)
   static let clearSystemClipboard = Key<Bool>("clearSystemClipboard", default: false, suite: preferencesSuite)
   static let clipboardCheckInterval = Key<Double>("clipboardCheckInterval", default: 0.5, suite: preferencesSuite)
@@ -68,7 +73,8 @@ nonisolated extension Defaults.Keys {
   static let searchVisibility = Key<SearchVisibility>("searchVisibility", default: .always, suite: preferencesSuite)
   static let showSpecialSymbols = Key<Bool>("showSpecialSymbols", default: true, suite: preferencesSuite)
   static let showTitle = Key<Bool>("showTitle", default: true, suite: preferencesSuite)
-  static let size = Key<Int>("historySize", default: 200, suite: preferencesSuite)
+  static let dailyLimits = 1...5_000
+  static let size = Key<Int>("dailyHistorySize", default: dailyLimits.upperBound, suite: preferencesSuite)
   static let sortBy = Key<Sorter.By>("sortBy", default: .lastCopiedAt, suite: preferencesSuite)
   static let suppressClearAlert = Key<Bool>("suppressClearAlert", default: false, suite: preferencesSuite)
   static let windowSize = Key<NSSize>("windowSize", default: NSSize(width: 450, height: 800), suite: preferencesSuite)

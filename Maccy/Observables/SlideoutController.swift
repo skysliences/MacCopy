@@ -64,13 +64,13 @@ enum ResizingMode {
 
 @Observable
 class SlideoutController {
-  let logger = Logger(label: "org.p0deje.Maccy")
+  let logger = Logger(label: "MacCopy")
   private static let animationDuration = 0.25
 
   let onContentResize: (CGFloat) -> Void
   let onSlideoutResize: (CGFloat) -> Void
 
-  let minimumContentWidth: CGFloat = 200
+  let minimumContentWidth: CGFloat = 318
   var contentResizeWidth: CGFloat = 0
   var contentAnimationWidth: CGFloat?
 

@@ -5,8 +5,8 @@ struct Select: AppIntent, CustomIntentMigratedAppIntent {
 
   static let title: LocalizedStringResource = "Select Item in Clipboard History"
   static let description = IntentDescription("""
-  Selects an item in Maccy clipboard history.
-  Depending on Maccy settings, it might trigger pasting of the selected item.
+  Selects an item in MacCopy clipboard history.
+  Depending on MacCopy settings, it might trigger pasting of the selected item.
   """)
 
   static var parameterSummary: some ParameterSummary {
@@ -21,8 +21,9 @@ struct Select: AppIntent, CustomIntentMigratedAppIntent {
   func perform() async throws -> some IntentResult & ReturnsValue<String> {
     let value = try await MainActor.run { () -> String in
       let items = AppState.shared.history.items
+      guard number >= positionOffset else { throw AppIntentError.notFound }
       let index = number - positionOffset
-      guard items.count >= index else {
+      guard items.indices.contains(index) else {
         throw AppIntentError.notFound
       }
 

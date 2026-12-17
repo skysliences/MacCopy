@@ -16,6 +16,11 @@ struct ContentView: View {
         VisualEffectView()
       }
 
+      Color(nsColor: .windowBackgroundColor).opacity(0.97)
+      LinearGradient(colors: [Color.accentColor.opacity(0.055), .clear],
+                     startPoint: .topLeading, endPoint: .center)
+        .allowsHitTesting(false)
+
       KeyHandlingView(searchQuery: $appState.history.searchQuery, searchFocused: $searchFocused) {
         VStack(spacing: 0) {
           SlideoutView(controller: appState.preview) {

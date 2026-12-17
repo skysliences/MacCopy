@@ -3,3 +3,13 @@ Maccy.xcodeproj/project.xcworkspace/xcshareddata
 .idea
 .DS_Store
 Maccy/.DS_Store
+Maccy/Signing.local.xcconfig
+/build/
+*.xcarchive/
+*.xcresult/
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.p8
+*.sqlite*
+*.db

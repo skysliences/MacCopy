@@ -53,12 +53,13 @@ struct PreviewItemView: View {
           }
         }
       } else {
-        if item.previewText.byteCount >= Self.largeTextThreshold {
-          LargeTextView(text: item.previewText.string)
+        let preview = item.previewText
+        if preview.byteCount >= Self.largeTextThreshold {
+          LargeTextView(text: preview.string)
             .id("textpreview-\(item.id)")
         } else {
           ScrollView {
-            Text(item.previewText.string)
+            Text(preview.string)
               .font(.body)
               .frame(maxWidth: .infinity, alignment: .leading)
           }

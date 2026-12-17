@@ -2,28 +2,32 @@ import SwiftUI
 
 struct KeyboardShortcutView: View {
   var shortcut: KeyShortcut?
-
-  var modifiers: String {
-    if var shortcut = shortcut?.description {
-      _ = shortcut.popLast()
-      return shortcut
-    }
-    return ""
-  }
-
-  var character: String {
-    return shortcut?.description.last?.description ?? ""
-  }
+  var isSelected = false
 
   var body: some View {
-    HStack(spacing: 1) {
-      ForEach(Array(modifiers.unicodeScalars), id: \.self) { scalar in
-          Text(String(scalar))
-      }
-      Text(character).frame(width: 12, alignment: .center)
+    if let label = shortcut?.description, !label.isEmpty {
+      ShortcutKeycap(label: label, isSelected: isSelected)
     }
-    .lineLimit(1)
-    .opacity(character.isEmpty ? 0 : 0.7)
+  }
+}
+
+struct ShortcutKeycap: View {
+  let label: String
+  var isSelected = false
+
+  var body: some View {
+    let tint = isSelected ? Color.accentColor : .secondary
+    let shape = RoundedRectangle(cornerRadius: 5, style: .continuous)
+    Text(verbatim: label)
+      .font(.system(size: 11, weight: .medium, design: .rounded))
+      .monospacedDigit()
+      .lineLimit(1)
+      .foregroundStyle(tint)
+      .padding(.horizontal, 5)
+      .frame(minWidth: 32, minHeight: 19)
+      .background(tint.opacity(isSelected ? 0.1 : 0.065), in: shape)
+      .overlay(shape.strokeBorder(tint.opacity(isSelected ? 0.23 : 0.15), lineWidth: 0.7))
+      .fixedSize()
   }
 }
 

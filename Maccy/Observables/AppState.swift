@@ -111,14 +111,15 @@ class AppState: Sendable {
   }
 
   @MainActor
-  func openPreferences() { // swiftlint:disable:this function_body_length
+  func openPreferences(privacy: Bool = false) { // swiftlint:disable:this function_body_length
     if settingsWindowController == nil {
       let generalTitle = NSLocalizedString("Title", tableName: "GeneralSettings", comment: "")
       let storageTitle = NSLocalizedString("Title", tableName: "StorageSettings", comment: "")
       let appearanceTitle = NSLocalizedString("Title", tableName: "AppearanceSettings", comment: "")
       let ignoreTitle = NSLocalizedString("Title", tableName: "IgnoreSettings", comment: "")
       let advancedTitle = NSLocalizedString("Title", tableName: "AdvancedSettings", comment: "")
-      let toolbarTitles = [generalTitle, storageTitle, appearanceTitle, ignoreTitle, advancedTitle]
+      let privacyTitle = NSLocalizedString("Privacy", tableName: "Privacy", comment: "")
+      let toolbarTitles = [generalTitle, storageTitle, privacyTitle, appearanceTitle, ignoreTitle, advancedTitle]
       let titleAttributes: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: NSFont.systemFontSize)]
       let titleWidth = toolbarTitles.reduce(CGFloat.zero) {
         $0 + ($1 as NSString).size(withAttributes: titleAttributes).width
@@ -144,6 +145,13 @@ class AppState: Sendable {
           ) {
             StorageSettingsPane()
               .frame(minWidth: minimumWidth)
+          },
+          Settings.Pane(
+            identifier: Settings.PaneIdentifier.privacy,
+            title: privacyTitle,
+            toolbarIcon: NSImage(systemSymbolName: "hand.raised", accessibilityDescription: privacyTitle)!
+          ) {
+            PrivacySettingsPane().frame(minWidth: minimumWidth)
           },
           Settings.Pane(
             identifier: Settings.PaneIdentifier.appearance,
@@ -172,7 +180,7 @@ class AppState: Sendable {
         ]
       )
     }
-    settingsWindowController?.show()
+    settingsWindowController?.show(pane: privacy ? .privacy : nil)
     settingsWindowController?.window?.orderFrontRegardless()
   }
 

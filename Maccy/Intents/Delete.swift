@@ -4,7 +4,7 @@ struct Delete: AppIntent, CustomIntentMigratedAppIntent {
   static let intentClassName = "DeleteIntent"
 
   static let title: LocalizedStringResource = "Delete Item from Clipboard History"
-  static let description = IntentDescription("Deletes an item from Maccy clipboard history.")
+  static let description = IntentDescription("Deletes an item from MacCopy clipboard history.")
 
   @Parameter(title: "Number", default: 1)
   var number: Int
@@ -18,8 +18,9 @@ struct Delete: AppIntent, CustomIntentMigratedAppIntent {
   func perform() async throws -> some IntentResult {
     try await MainActor.run {
       let items = AppState.shared.history.items
+      guard number >= positionOffset else { throw AppIntentError.notFound }
       let index = number - positionOffset
-      guard items.count >= index else {
+      guard items.indices.contains(index) else {
         throw AppIntentError.notFound
       }
 

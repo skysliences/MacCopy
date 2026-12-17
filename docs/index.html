@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="MacCopy 剪贴板历史使用帮助、联系支持与隐私政策。MacCopy help, support and privacy.">
+  <title>MacCopy 支持 · MacCopy Support</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fff;
+      --ink: #191b2b;
+      --secondary: #54586e;
+      --rule: #dfdfeb;
+      --accent: #4944c3;
+      --soft: #f2f2ff;
+      --button: #4c47cb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #14141b;
+        --ink: #f1f1fa;
+        --secondary: #b5b7ca;
+        --rule: #343444;
+        --accent: #b0afff;
+        --soft: #24243e;
+        --button: #544ed6;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 1rem/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    .wrap { width: min(100% - 2.5rem, 45rem); margin: auto; }
+    h1, h2 { line-height: 1.28; text-wrap: balance; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.8rem); letter-spacing: -.035em; }
+    h2 { margin: 2.2rem 0 .8rem; font-size: 1.3rem; letter-spacing: -.015em; }
+    p { margin: .65rem 0; }
+    a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: .25rem; }
+    nav, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+    nav { padding: 1.15rem 0; border-bottom: 1px solid var(--rule); font-size: .93rem; }
+    .brand { margin-right: auto; color: var(--ink); font-size: 1.1rem; font-weight: 700; text-decoration: none; }
+    .brand::before {
+      content: ""; display: inline-block; width: .68rem; height: .68rem; margin-right: .5rem;
+      border-radius: .22rem; background: var(--accent); transform: translateY(-.03rem);
+    }
+    .intro { margin: 2.4rem 0 1.8rem; }
+    .note { padding: 1.1rem 1.25rem; border-radius: 1rem; background: var(--soft); }
+    .note > :first-child { margin-top: 0; }
+    .note > :last-child { margin-bottom: 0; }
+    .muted, footer { color: var(--secondary); }
+    footer { margin: 2.5rem 0 0; padding: 1.35rem 0 2.5rem; border-top: 1px solid var(--rule); font-size: .88rem; }
+    @media (max-width: 30rem) {
+      nav { gap: .5rem .85rem; font-size: .88rem; }
+      .intro { margin: 1.75rem 0; }
+    }
+    @media print {
+      :root { --ink: #000; --paper: #fff; --accent: #111; --secondary: #444; --soft: #eee; }
+      nav, .links { display: none; }
+      h2 { break-after: avoid; }
+      .wrap { width: 100%; }
+    }
+    #en, #en:target ~ #zh { display: none; }
+    #en:target { display: block; }
+    .hero { display: flex; gap: 1.35rem; align-items: center; margin: 2.7rem 0 2.1rem; }
+    .hero img { width: clamp(4.8rem, 16vw, 6.5rem); height: auto; }
+    .hero p { margin: .4rem 0 0; font-size: 1.08rem; }
+    .note { padding: clamp(1.25rem, 4vw, 1.7rem); }
+    .email {
+      display: inline-flex; gap: .55rem; align-items: center; padding: .6rem 1rem;
+      margin-top: .3rem; text-decoration: none; line-height: 1.5;
+      font-size: .97rem; font-weight: 600; color: #fff; background: var(--button); border-radius: .7rem;
+    }
+    .email:hover { background: #3f38b3; }
+    details { border-top: 1px solid var(--rule); }
+    summary {
+      position: relative; list-style: none; font-weight: 600;
+      padding: .95rem 2rem .95rem 0; cursor: pointer; line-height: 1.55;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: ""; position: absolute; top: calc(50% - .38rem); right: .45rem;
+      border: solid var(--accent); border-width: 0 2px 2px 0;
+      width: .5rem; height: .5rem; transform: rotate(45deg);
+    }
+    details[open] summary::after { transform: translateY(.25rem) rotate(225deg); }
+    summary:hover, details[open] summary { color: var(--accent); }
+    details p { color: var(--secondary); margin: -.25rem 1.8rem 1rem 0; }
+    kbd {
+      padding: .05rem .32rem; border: 1px solid var(--rule); border-radius: .3rem;
+      font: 500 .88rem/1.3 -apple-system, system-ui, sans-serif; color: var(--ink);
+    }
+    footer { margin-top: 0; }
+    @media (max-width: 30rem) {
+      .hero { display: block; margin: 1.65rem 0; }
+      .hero img { margin-bottom: .25rem; }
+      .hero p { font-size: 1rem; }
+    }
+    @media (max-width: 22rem) {
+      .email { padding: .6rem; }
+      .email svg { display: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <article class="wrap" id="en" lang="en">
+    <nav aria-label="Navigation">
+      <span class="brand">MacCopy</span>
+      <a href="https://skysliences.github.io/MacCopy/privacy-en.html">Privacy policy</a>
+      <a lang="zh-Hans" href="#zh">简体中文</a>
+    </nav>
+    <header class="hero">
+      <img src="icon.png" width="104" height="104" alt="">
+      <div>
+        <h1>MacCopy Support</h1>
+        <p class="muted">Find and reuse clipboard history from your Mac’s menu bar.</p>
+      </div>
+    </header>
+    <section class="note">
+      <h2>Contact the developer</h2>
+      <p>Email us for help or privacy questions. For troubleshooting, include your MacCopy and macOS versions and the steps to reproduce the issue with sample text. Leave out real clipboard contents, account details and passwords.</p>
+      <a class="email" href="mailto:skykyrens@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></svg>skykyrens@gmail.com</a>
+    </section>
+    <section>
+      <h2>Frequently asked questions</h2>
+      <details open>
+        <summary>Why are new copies missing?</summary>
+        <p>Turn on Save clipboard history in Settings → Privacy and check that recording is not paused in Advanced. Review content types in Storage and exclusions in Ignore. Copy new sample text to test. MacCopy skips items copied before you gave permission or while recording was paused.</p>
+      </details>
+      <details>
+        <summary>How do I pause or skip a copy?</summary>
+        <p>Hold <kbd>⌥</kbd> and click the menu bar icon to pause or resume. While recording, hold <kbd>⌥</kbd> <kbd>⇧</kbd> and click the icon to skip the next copy. To stop recording new items, turn it off in Settings → Privacy.</p>
+      </details>
+      <details>
+        <summary>Where can I find copies older than seven days?</summary>
+        <p>The list starts with today and six earlier local calendar days. Select Load earlier dates at the bottom or search directly across all dates stored on this Mac. The default limit is 5,000 unpinned items per day. Pins are kept separately.</p>
+      </details>
+      <details>
+        <summary>Why is my history missing on another Mac?</summary>
+        <p>Sign in to the same Apple Account on both Macs. Enable Sync with private iCloud in Settings → Privacy on each. Choose Save and quit, then reopen MacCopy. Check sync status, your network and available iCloud space. The first sync can take time.</p>
+      </details>
+      <details>
+        <summary>How do I delete history across all dates?</summary>
+        <p>Clear removes all unpinned items. Hold <kbd>⇧</kbd> and choose Clear All in the bottom bar to include pins. Keep sync on until deletions reach your other Macs. Switching off sync alone leaves existing copies in place.</p>
+      </details>
+      <details>
+        <summary>Why didn’t an item paste automatically?</summary>
+        <p>After choosing an item, press <kbd>⌘</kbd> <kbd>V</kbd> to paste manually. For automatic paste, enable the option in Settings → General and allow MacCopy in System Settings → Privacy &amp; Security → Accessibility.</p>
+      </details>
+    </section>
+    <footer>
+      <div class="links">
+        <a href="https://skysliences.github.io/MacCopy/privacy-en.html">Privacy policy</a>
+        <a href="https://github.com/skysliences/MacCopy">Source on GitHub</a>
+      </div>
+    <p>MacCopy is an independent app derived from <a href="https://github.com/p0deje/Maccy">Maccy</a>. It is unaffiliated with Apple and has no Apple endorsement. Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
+    </footer>
+  </article>
+  <article class="wrap" id="zh" lang="zh-Hans">
+    <nav aria-label="网站导航">
+      <span class="brand">MacCopy</span>
+      <a href="https://skysliences.github.io/MacCopy/privacy.html">隐私政策</a>
+      <a lang="en" href="#en">English</a>
+    </nav>
+    <header class="hero">
+      <img src="icon.png" width="104" height="104" alt="">
+      <div>
+        <h1>MacCopy 支持</h1>
+        <p class="muted">在 Mac 的菜单栏里搜索和重用剪贴板历史。</p>
+      </div>
+    </header>
+    <section class="note">
+      <h2>联系开发者</h2>
+      <p>遇到问题或有隐私方面的疑问，请发送邮件。排查问题时，附上 MacCopy 和 macOS 版本，以及用示例文字重现问题的步骤即可。请勿附上真实的剪贴板内容、账号或密码。</p>
+      <a class="email" href="mailto:skykyrens@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></svg>skykyrens@gmail.com</a>
+    </section>
+    <section>
+      <h2>常见问题</h2>
+      <details open>
+        <summary>为什么没有新记录？</summary>
+        <p>在「设置 → 隐私」中打开「记录剪贴板历史」，确认「高级」中的「暂停」已关闭。检查「存储」中的类型和「忽略」规则。然后复制一段新的示例文字。授权或恢复前的内容不会补录。</p>
+      </details>
+      <details>
+        <summary>如何暂停记录，或仅跳过下一次复制？</summary>
+        <p>按住 <kbd>⌥</kbd> 点按菜单栏图标可暂停或恢复记录。记录开启时，按住 <kbd>⌥</kbd> <kbd>⇧</kbd> 点按图标可忽略下一次复制。要停止记录新内容，请在「设置 → 隐私」中关闭记录。</p>
+      </details>
+      <details>
+        <summary>如何找到七天以前的内容？</summary>
+        <p>列表默认显示今天和之前六个本地日历日。在底部点「加载更早的日期」继续向前浏览，或直接搜索所有已保存在本机的日期。每天默认最多保存 5,000 条普通记录，置顶项单独保留。</p>
+      </details>
+      <details>
+        <summary>为什么另一台 Mac 上没有看到记录？</summary>
+        <p>在两台 Mac 上登录同一 Apple 账户，在「设置 → 隐私」中分别开启「使用私人 iCloud 同步」。选择「保存并退出」后重新打开应用，检查同步状态、网络和可用的 iCloud 空间。首次同步可能需要一些时间。</p>
+      </details>
+      <details>
+        <summary>如何删除所有日期的记录？</summary>
+        <p>「清除」会移除所有未置顶记录。按住 <kbd>⇧</kbd> 选择底栏的「全部清除」也会移除置顶项。要同步删除，请保持 iCloud 同步开启，直到其他设备也完成删除。仅关闭同步会保留已有副本。</p>
+      </details>
+      <details>
+        <summary>选择记录后没有自动粘贴怎么办？</summary>
+        <p>选择记录后可按 <kbd>⌘</kbd> <kbd>V</kbd> 手动粘贴。要自动粘贴，请在「设置 → 通用」中开启该选项，并在「系统设置 → 隐私与安全性 → 辅助功能」中允许 MacCopy。</p>
+      </details>
+    </section>
+    <footer>
+      <div class="links">
+        <a href="https://skysliences.github.io/MacCopy/privacy.html">隐私政策</a>
+        <a href="https://github.com/skysliences/MacCopy">GitHub 源码</a>
+      </div>
+    <p>MacCopy 是基于开源项目 <a href="https://github.com/p0deje/Maccy">Maccy</a> 独立开发的应用，与 Apple 无隶属关系，未经 Apple 背书。Mac 和 macOS 是 Apple Inc. 在美国及其他国家和地区注册的商标。</p>
+    </footer>
+  </article>
+</main>
+</body>
+</html>

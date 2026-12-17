@@ -2,7 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 private enum PinReorderDrag {
-  static let contentType = UTType(exportedAs: "org.p0deje.Maccy.pin-reorder")
+  static let contentType = UTType(exportedAs: "io.github.skysliences.maccopy.pin-reorder")
 }
 
 struct PinsView: View {
@@ -16,6 +16,29 @@ struct PinsView: View {
   }
 
   var body: some View {
+    VStack(spacing: 0) {
+      TimelineHeading(date: nil)
+      // Leave space for the dated history, even with a large collection of pins.
+      if items.count > 4 {
+        ScrollViewReader { proxy in
+          ScrollView {
+            rows
+          }
+          .frame(height: 4 * Popup.itemHeight)
+          .onChange(of: appState.navigator.leadSelection, initial: true) { _, selection in
+            guard let selection, appState.navigator.isKeyboardNavigating,
+                  items.contains(where: { $0.id == selection }) else { return }
+            proxy.scrollTo(selection)
+          }
+        }
+      } else {
+        rows
+      }
+    }
+    .excludeFromWindowMovableByBackground()
+  }
+
+  private var rows: some View {
     LazyVStack(spacing: 0) {
       if isDragAndDropEnabled {
         MultipleSelectionListView(items: items) { prev, item, next, index in
@@ -64,7 +87,6 @@ struct PinsView: View {
         }
       }
     }
-    .excludeFromWindowMovableByBackground()
   }
 
   func move(from source: IndexSet, to destination: Int) {

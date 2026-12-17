@@ -22,7 +22,7 @@ private struct HistoryItemQuery {
 @MainActor
 class MaccyUITests: XCTestCase {
   let app = XCUIApplication()
-  let pasteboard = NSPasteboard.general
+  let pasteboard = NSPasteboard.withUniqueName()
 
   let copy1 = UUID().uuidString
   let copy2 = UUID().uuidString
@@ -66,6 +66,7 @@ class MaccyUITests: XCTestCase {
     try? "Hello world".write(to: file2, atomically: true, encoding: .utf8)
 
     app.launchArguments.append("enable-testing")
+    app.launchEnvironment["MACCY_TEST_PASTEBOARD"] = pasteboard.name.rawValue
     setKeyboardShortcut("popup", keyCode: kVK_ANSI_C, modifiers: cmdKey | shiftKey)
     setKeyboardShortcut("pin", keyCode: kVK_ANSI_P, modifiers: optionKey)
     setKeyboardShortcut("delete", keyCode: kVK_Delete, modifiers: optionKey)
@@ -597,10 +598,10 @@ class MaccyUITests: XCTestCase {
   }
 
   private func pressStatusItemViaAccessibility() {
-    let pid = NSRunningApplication.runningApplications(withBundleIdentifier: "org.p0deje.Maccy")
-      .max { ($0.launchDate ?? .distantPast) < ($1.launchDate ?? .distantPast) }?
-      .processIdentifier
-    guard let pid else {
+    let bundleID = Bundle(for: Self.self).object(forInfoDictionaryKey: "TargetBundleID") as? String
+    guard let bundleID,
+          let pid = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID)
+            .max(by: { ($0.launchDate ?? .distantPast) < ($1.launchDate ?? .distantPast) })?.processIdentifier else {
       XCTFail("Maccy is not running")
       return
     }

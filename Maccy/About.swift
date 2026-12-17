@@ -1,42 +1,35 @@
 import Cocoa
 
 class About {
-  private let familyCredits = NSAttributedString(
-    string: "Special thank you to Tonia, Anna & Guy! ❤️",
-    attributes: [NSAttributedString.Key.foregroundColor: NSColor.labelColor]
-  )
-
-  private var kossCredits: NSMutableAttributedString {
-    let string = NSMutableAttributedString(string: "Kudos to Sasha Koss for help! 🏂",
-                                           attributes: [NSAttributedString.Key.foregroundColor: NSColor.labelColor])
-    string.addAttribute(.link, value: "https://koss.nocorp.me", range: NSRange(location: 9, length: 10))
-    return string
-  }
-
-  private var links: NSMutableAttributedString {
-    let string = NSMutableAttributedString(string: "Website│GitHub│Support",
-                                           attributes: [NSAttributedString.Key.foregroundColor: NSColor.labelColor])
-    string.addAttribute(.link, value: "https://maccy.app", range: NSRange(location: 0, length: 7))
-    string.addAttribute(.link, value: "https://github.com/p0deje/Maccy", range: NSRange(location: 8, length: 6))
-    string.addAttribute(.link, value: "mailto:support@maccy.app", range: NSRange(location: 15, length: 7))
-    return string
-  }
-
-  private var credits: NSMutableAttributedString {
-    let credits = NSMutableAttributedString(string: "",
-                                            attributes: [NSAttributedString.Key.foregroundColor: NSColor.labelColor])
-    credits.append(links)
-    credits.append(NSAttributedString(string: "\n\n"))
-    credits.append(kossCredits)
-    credits.append(NSAttributedString(string: "\n"))
-    credits.append(familyCredits)
-    credits.setAlignment(.center, range: NSRange(location: 0, length: credits.length))
-    return credits
-  }
-
   @objc
   func openAbout(_ sender: NSMenuItem?) {
-    NSApp.activate(ignoringOtherApps: true)
-    NSApp.orderFrontStandardAboutPanel(options: [NSApplication.AboutPanelOptionKey.credits: credits])
+    let credits = NSMutableAttributedString()
+    let links = [
+      ("GitHub", "https://github.com/skysliences/MacCopy"),
+      (NSLocalizedString("Support", tableName: "Privacy", comment: ""), "mailto:skykyrens@gmail.com"),
+      (NSLocalizedString("Policy", tableName: "Privacy", comment: ""), PrivacyLinks.policyURL?.absoluteString)
+    ]
+    for (label, address) in links {
+      guard let address else { continue }
+      if credits.length > 0 { credits.append(NSAttributedString(string: "    ")) }
+      credits.append(NSAttributedString(string: label, attributes: [.link: address]))
+    }
+    credits.append(NSAttributedString(string: "\n\nBased on Maccy · MIT License\nMac is a trademark of Apple Inc.",
+                                      attributes: [.foregroundColor: NSColor.secondaryLabelColor]))
+    credits.setAlignment(.center, range: NSRange(location: 0, length: credits.length))
+    NSApp.activate()
+    NSApp.orderFrontStandardAboutPanel(options: [.credits: credits, .applicationIcon: MacCopyBrand.icon])
   }
+}
+
+// The system icon cache may still contain artwork from a previous development
+// build with the same bundle ID. Always use this build's asset in our UI.
+enum MacCopyBrand {
+  static let icon: NSImage = {
+    if let url = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"),
+       let image = NSImage(contentsOf: url) {
+      return image
+    }
+    return NSApp.applicationIconImage
+  }()
 }

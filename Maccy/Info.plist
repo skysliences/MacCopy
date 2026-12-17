@@ -25,24 +25,20 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>Copyright © Alexey Rodionov</string>
+	<string>Based on Maccy © Alex Rodionov</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
-	<key>SUEnableDownloaderService</key>
-	<true/>
-	<key>SUEnableInstallerLauncherService</key>
-	<true/>
-	<key>SUFeedURL</key>
-	<string>https://raw.githubusercontent.com/p0deje/Maccy/master/appcast.xml</string>
+	<key>PrivacyPolicyURL</key>
+	<string>$(MACCOPY_PRIVACY_URL)</string>
 	<key>UTExportedTypeDeclarations</key>
 	<array>
 	<dict>
 		<key>UTTypeIdentifier</key>
-		<string>org.p0deje.Maccy.pin-reorder</string>
+		<string>io.github.skysliences.maccopy.pin-reorder</string>
 		<key>UTTypeTagSpecification</key>
 		<dict/>
 		<key>UTTypeDescription</key>
-		<string>Maccy Pin Reorder Type</string>
+		<string>MacCopy Pin Reorder Type</string>
 		<key>UTTypeConformsTo</key>
 		<array>
 		<string>public.data</string>

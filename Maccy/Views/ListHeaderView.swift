@@ -1,5 +1,4 @@
 import Defaults
-import KeyboardShortcuts
 import SwiftUI
 
 struct ListHeaderView: View {
@@ -8,27 +7,27 @@ struct ListHeaderView: View {
 
   @Environment(AppState.self) private var appState
   @Environment(\.scenePhase) private var scenePhase
-
-  @Default(.showTitle) private var showTitle
+  @Default(.showSearch) private var showSearch
+  @Default(.searchVisibility) private var visibility
 
   var body: some View {
-    HStack {
-      if showTitle {
-        Text("Maccy")
-          .foregroundStyle(.secondary)
-          .padding(.leading, 5)
-      }
-
-      SearchFieldView(placeholder: "search_placeholder", query: $searchQuery)
-        .focused($searchFocused)
-        .frame(maxWidth: .infinity)
-        .onChange(of: scenePhase) {
-          if scenePhase == .background && !searchQuery.isEmpty {
-            searchQuery = ""
-          }
+    let visible = showSearch && (visibility == .always || !searchQuery.isEmpty)
+    SearchFieldView(placeholder: "search_placeholder", query: $searchQuery, isFocused: searchFocused)
+      .focused($searchFocused)
+      .onChange(of: scenePhase) {
+        if scenePhase == .background && !searchQuery.isEmpty {
+          searchQuery = ""
         }
-        // Only reliable way to disable the cursor. allowsHitTesting() does not work
-        .offset(y: appState.searchVisible ? 0 : -Popup.itemHeight)
-    }
+      }
+      .onChange(of: visible) {
+        appState.popup.needsResize = true
+      }
+      // The field must remain the first responder for type-to-search. Move
+      // its insertion cursor out of the panel when the search bar is hidden.
+      .offset(y: visible ? 0 : -100)
+      .invisible(!visible)
+      .allowsHitTesting(visible)
+      .frame(height: visible ? 36 : 0)
+      .padding(.bottom, visible ? 5 : 0)
   }
 }

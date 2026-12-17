@@ -1,4 +1,4 @@
-"search_placeholder" = "type to search…";
+"search_placeholder" = "Search all clipboard history…";
 "clear_tooltip" = "Clear unpinned items.\nSelect with ⇧ to clear all.";
 "clear_all_tooltip" = "Clear all items.";
 "about_tooltip" = "Read more about the application.";
@@ -9,10 +9,10 @@
 "quit" = "Quit";
 "preferences" = "Preferences…";
 "clear_alert_message" = "Are you sure you want to clear the history?";
-"clear_alert_comment" = "You can't undo this action.";
+"clear_alert_comment" = "This affects all dates, including unloaded history, and syncs to iCloud when enabled. You can’t undo this action.";
 "clear_alert_cancel" = "Cancel";
 "clear_alert_confirm" = "Clear";
-"status_item_accessibility_label" = "Maccy — clipboard history";
+"status_item_accessibility_label" = "MacCopy — clipboard history";
 "status_item_disabled_accessibility_suffix" = "paused";
 "search_clear_accessibility_label" = "Clear search";
 "history_item_pin_action" = "Pin";

@@ -20,22 +20,14 @@ class Popup {
   static let verticalSeparatorPadding = 6.0
   static let horizontalSeparatorPadding = 6.0
   static let verticalPadding: CGFloat = 5
-  static let horizontalPadding: CGFloat = 5
+  static let horizontalPadding: CGFloat = 8
   static let minimumPreviewHeight: CGFloat = 150
 
   // Radius used for items inset by the padding. Ensures they visually have the same curvature
   // as the menu.
-  static let cornerRadius: CGFloat = if #available(macOS 26.0, *) {
-    7
-  } else {
-    4
-  }
+  static let cornerRadius: CGFloat = 10
 
-  static let itemHeight: CGFloat = if #available(macOS 26.0, *) {
-    24
-  } else {
-    22
-  }
+  static let itemHeight: CGFloat = 40
 
   var needsResize = false
   var height: CGFloat = 0

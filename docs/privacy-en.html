@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>MacCopy Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fff;
+      --ink: #191b2b;
+      --secondary: #54586e;
+      --rule: #dfdfeb;
+      --accent: #4944c3;
+      --soft: #f2f2ff;
+      --button: #4c47cb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #14141b;
+        --ink: #f1f1fa;
+        --secondary: #b5b7ca;
+        --rule: #343444;
+        --accent: #b0afff;
+        --soft: #24243e;
+        --button: #544ed6;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 1rem/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    .wrap { width: min(100% - 2.5rem, 45rem); margin: auto; }
+    h1, h2 { line-height: 1.28; text-wrap: balance; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.8rem); letter-spacing: -.035em; }
+    h2 { margin: 2.2rem 0 .8rem; font-size: 1.3rem; letter-spacing: -.015em; }
+    p { margin: .65rem 0; }
+    a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: .25rem; }
+    nav, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+    nav { padding: 1.15rem 0; border-bottom: 1px solid var(--rule); font-size: .93rem; }
+    .brand { margin-right: auto; color: var(--ink); font-size: 1.1rem; font-weight: 700; text-decoration: none; }
+    .brand::before {
+      content: ""; display: inline-block; width: .68rem; height: .68rem; margin-right: .5rem;
+      border-radius: .22rem; background: var(--accent); transform: translateY(-.03rem);
+    }
+    .intro { margin: 2.4rem 0 1.8rem; }
+    .note { padding: 1.1rem 1.25rem; border-radius: 1rem; background: var(--soft); }
+    .note > :first-child { margin-top: 0; }
+    .note > :last-child { margin-bottom: 0; }
+    .muted, footer { color: var(--secondary); }
+    footer { margin: 2.5rem 0 0; padding: 1.35rem 0 2.5rem; border-top: 1px solid var(--rule); font-size: .88rem; }
+    @media (max-width: 30rem) {
+      nav { gap: .5rem .85rem; font-size: .88rem; }
+      .intro { margin: 1.75rem 0; }
+    }
+    @media print {
+      :root { --ink: #000; --paper: #fff; --accent: #111; --secondary: #444; --soft: #eee; }
+      nav, .links { display: none; }
+      h2 { break-after: avoid; }
+      .wrap { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Navigation">
+    <a class="brand" href="https://skysliences.github.io/MacCopy/#en">MacCopy</a>
+    <a href="https://skysliences.github.io/MacCopy/#en">Support</a>
+    <a lang="zh-Hans" hreflang="zh-Hans" href="https://skysliences.github.io/MacCopy/privacy.html">简体中文</a>
+  </nav>
+  <main>
+    <div class="intro">
+      <h1>MacCopy Privacy Policy</h1>
+      <p class="muted">Updated <time datetime="2026-12-18">December 18, 2026</time></p>
+    </div>
+    <div class="note">
+      <p><strong>Clipboard recording and iCloud sync are separate choices. Both are off by default.</strong> You can keep and search history on this Mac alone. Change your choices in Settings → Privacy.</p>
+    </div>
+
+    <h2>When does MacCopy read the clipboard?</h2>
+    <p>Once you allow recording, MacCopy periodically checks for clipboard changes while it runs. It reads new copies so you can find and paste them later. Starting or resuming recording skips the item already on the clipboard. You can pause, skip the next copy, or withdraw recording permission in Privacy. Skipping one copy only checks the change counter. Stopping recording leaves existing history and the separate iCloud setting in place.</p>
+    <p>Use Storage to choose content types and Ignore to exclude apps, clipboard types or text matching regular expressions. MacCopy skips copies marked concealed, transient or automatically generated. Apps may omit these markers, and source app detection can be inaccurate. <strong>Pause before copying passwords, verification codes or secret keys.</strong></p>
+
+    <h2>What stays on this Mac?</h2>
+    <p>Records may include plain text, rich text, HTML, images, file paths, URLs and other clipboard representations of an item. For copied files, MacCopy stores references supplied by the clipboard. It does not upload the referenced files for sync. A record can also include the source app identifier, first and last copy times, copy count, title and pin information. MacCopy can recognize text in images on this Mac for search.</p>
+    <p>MacCopy keeps history in a local app database. Full-text search runs locally. Its cache can include <strong>plain-text copies</strong> of titles, full text, file paths and text recognized in images. MacCopy does not separately encrypt these copies. It can rebuild the index from history, so removing the cache leaves history intact. Protect access to your Mac and user account.</p>
+    <p>MacCopy does not send clipboard history or search terms to developer servers. The app has no advertising or third-party behavioral analytics. MacCopy keeps its preferences and full-text index out of its iCloud sync.</p>
+
+    <h2>What happens when I enable iCloud?</h2>
+    <p>MacCopy uses Apple’s CloudKit service to sync existing and future retained history, including images, text and pinned items, to your Apple Account’s private iCloud database. Other Macs signed in to that account with sync enabled can receive the records. MacCopy keeps a local copy for offline use. Before enabling sync, review your existing history and remove anything you want to keep out of iCloud.</p>
+    <p>After changing iCloud in Settings → Privacy, <strong>save and quit, then reopen MacCopy</strong> for the change to take effect. Turning off sync stops future synchronization on this Mac. Copies already stored locally, in iCloud or on other devices remain. Retained items may sync again if you turn it back on. Sync can take time and depends on your account, network and available iCloud space. See <a href="https://www.apple.com/legal/privacy/en-ww/">Apple’s Privacy Policy</a>.</p>
+
+    <h2>How long does history last? How do I delete it?</h2>
+    <p>MacCopy initially shows the last seven local calendar days. Earlier records remain available through paging and search. They do not expire after seven days. By default, MacCopy keeps up to 5,000 unpinned records per day of last copy, removing that day’s oldest unpinned records first. Lowering the limit affects all dates, including those you have not loaded. Pinned records are exempt.</p>
+    <p>You can delete individual items. Clear removes unpinned history across all dates. Hold Shift and choose Clear All in the bottom bar to include pins. In Advanced, Clear history on quit removes unpinned items when you quit normally. <strong>Choosing Save and quit to change your iCloud setting skips that cleanup.</strong> The separate option to clear the system clipboard empties it when you clear history. Deletions update the search index. Other apps and system backups manage their own copies.</p>
+    <p><strong>Deletions also sync while iCloud sync is on.</strong> This includes removals on quit and under the daily limit. To remove cloud records, let your history download with sync on, delete the relevant items and allow the changes to reach your other devices. Check the results before switching off sync. Disabling iCloud or uninstalling MacCopy alone does not request deletion of cloud records.</p>
+
+    <h2>System permissions and diagnostics</h2>
+    <p>Automatic paste and the paste stack may need macOS Accessibility permission to send paste commands or recognize the paste shortcut. MacCopy does not keep a log of what you type. Optional notifications and sounds indicate clipboard updates. Notifications omit clipboard contents. Manage these permissions in System Settings.</p>
+    <p>Diagnostic logs can include actions, record counts, error codes and app paths. MacCopy keeps clipboard contents and search terms out of routine operation logs. Check logs and screenshots for sensitive information before sharing them.</p>
+
+    <h2>Website and support</h2>
+    <p>The app includes an offline copy of this policy. Our online support and policy pages use <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>, which logs visitor IP addresses for security. The pages contain no ads or analytics scripts. GitHub’s <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Privacy Statement</a> applies when you visit GitHub or post a public issue.</p>
+    <p>For privacy questions or to request access, correction or deletion of information sent to support, email <a href="mailto:skykyrens@gmail.com">skykyrens@gmail.com</a>. When you email support, the developer and email providers receive your address, message and attachments. Correspondence may stay in the support mailbox to handle and follow up on your request. Please leave out passwords, full clipboard histories and other secrets. The developer cannot manage your local or private iCloud records through support email.</p>
+  </main>
+  <footer>
+    <div class="links">
+      <a href="https://skysliences.github.io/MacCopy/#en">MacCopy support</a>
+      <a href="https://github.com/skysliences/MacCopy">Source code</a>
+    </div>
+    <p>MacCopy is an independent app derived from <a href="https://github.com/p0deje/Maccy">Maccy</a>. It is unaffiliated with Apple and has no Apple endorsement. Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
+  </footer>
+</div>
+</body>
+</html>

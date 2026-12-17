@@ -49,9 +49,13 @@ class HistoryItemDecorator: Identifiable, Hashable, HasVisibility {
   var previewImageGenerationTask: Task<(), Error>?
   var thumbnailImageGenerationTask: Task<(), Error>?
   var previewImage: NSImage?
-  private(set) var previewText = SizedString("")
+  // Resolving these properties can fault the entire contents relationship,
+  // including images. A date page needs only titles until a row is visible.
+  var previewText: SizedString {
+    SizedString(item.previewableText, maxParagraphBytes: Self.previewMaxParagraphSize)
+  }
   var thumbnailImage: NSImage?
-  var applicationImage: ApplicationImage
+  var applicationImage: ApplicationImage { ApplicationImageCache.shared.getImage(item: item) }
 
   @ObservationIgnored
   private(set) lazy var imageSize: String? = item.imageData.map {
@@ -117,11 +121,9 @@ class HistoryItemDecorator: Identifiable, Hashable, HasVisibility {
     self.item = item
     self.shortcuts = shortcuts
     self.title = item.title
-    self.applicationImage = ApplicationImageCache.shared.getImage(item: item)
 
     synchronizeItemPin()
     synchronizeItemTitle()
-    synchronizeItemText()
   }
 
   @MainActor
@@ -199,7 +201,8 @@ class HistoryItemDecorator: Identifiable, Hashable, HasVisibility {
     generateThumbnailImage()
   }
 
-  func highlight(_ query: String, _ ranges: [Range<String.Index>]) {
+  func highlight(_ query: String, _ ranges: [Range<String.Index>], in snippet: String? = nil) {
+    let title = snippet ?? self.title
     guard !query.isEmpty, !title.isEmpty else {
       attributedTitle = nil
       return
@@ -250,16 +253,6 @@ class HistoryItemDecorator: Identifiable, Hashable, HasVisibility {
         guard let self else { return }
         self.title = self.item.title
         self.synchronizeItemTitle()
-      }
-    }
-  }
-
-  private func synchronizeItemText() {
-    previewText = withObservationTracking {
-      SizedString(item.previewableText, maxParagraphBytes: Self.previewMaxParagraphSize)
-    } onChange: { [weak self] in
-      DispatchQueue.main.async { [weak self] in
-        self?.synchronizeItemText()
       }
     }
   }

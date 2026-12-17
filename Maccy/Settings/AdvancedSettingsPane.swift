@@ -7,26 +7,14 @@ struct AdvancedSettingsPane: View {
       Defaults.Toggle(key: .ignoreEvents) {
         Text("TurnOff", tableName: "AdvancedSettings")
       }
-      Text("TurnOffDescription", tableName: "AdvancedSettings")
+      Text("PauseDetail", tableName: "Privacy")
         .fixedSize(horizontal: false, vertical: true)
         .foregroundStyle(.gray)
         .controlSize(.small)
-      Text("TurnOffShellScript", tableName: "AdvancedSettings")
-        .fixedSize(horizontal: false, vertical: true)
-        .foregroundStyle(.gray)
-        .font(.system(size: 11, design: .monospaced))
-        .controlSize(.small)
-        .padding(.vertical, 2)
       Text("TurnOffViaMenuIconDescription", tableName: "AdvancedSettings")
         .fixedSize(horizontal: false, vertical: true)
         .foregroundStyle(.gray)
         .controlSize(.small)
-      Text("TurnOffNextShellScript", tableName: "AdvancedSettings")
-        .fixedSize(horizontal: false, vertical: true)
-        .foregroundStyle(.gray)
-        .font(.system(size: 11, design: .monospaced))
-        .controlSize(.small)
-        .padding(.vertical, 2)
 
       Divider()
 

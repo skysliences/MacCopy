@@ -7,6 +7,7 @@ struct AppImageView: View {
   var body: some View {
     Image(nsImage: appImage.nsImage)
       .resizable()
+      .interpolation(.high)
       .frame(width: size.width, height: size.height)
   }
 }

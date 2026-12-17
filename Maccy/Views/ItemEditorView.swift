@@ -1,4 +1,5 @@
 import AppKit
+import SwiftData
 import SwiftUI
 
 struct ItemEditorView: View {
@@ -29,10 +30,11 @@ struct ItemEditorView: View {
   init(for item: HistoryItemDecorator) {
     self.item = item
     self._editableTitle = State(initialValue: item.item.title)
-    self._editableContent = State(initialValue: LargeTextView.EditorState(text: item.previewText.string))
+    let preview = item.previewText
+    self._editableContent = State(initialValue: LargeTextView.EditorState(text: preview.string))
     self._selectedPin = State(initialValue: item.item.pin)
 
-    self._isContentTooLarge = State(initialValue: item.previewText.isTruncated)
+    self._isContentTooLarge = State(initialValue: preview.isTruncated)
 
     // Content can only be edited safely as plain text.
     self._isTextContent = State(
@@ -204,7 +206,9 @@ struct ItemEditorView: View {
 
     let historyItem = item.item
     let stringType = NSPasteboard.PasteboardType.string.rawValue
+    let discarded = historyItem.contents.filter { $0.type != stringType }
     historyItem.contents.removeAll { $0.type != stringType }
+    for content in discarded { historyItem.modelContext?.delete(content) }
 
     if let index = historyItem.contents.firstIndex(where: {
       $0.type == stringType
@@ -220,6 +224,7 @@ struct ItemEditorView: View {
   private func saveChanges() {
     guard hasChangesToApply else { return }
     applyChanges()
+    appState.history.itemEdited(item.item)
     dismiss()
   }
 }

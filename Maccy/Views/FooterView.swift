@@ -7,10 +7,8 @@ struct FooterView: View {
   @Environment(AppState.self) private var appState
   @Environment(ModifierFlags.self) private var modifierFlags
   @Default(.showFooter) private var showFooter
-  @State private var showClear = true
-  @State private var showClearAll = false
 
-  var clearAllModifiersPressed: Bool {
+  private var clearAllModifiersPressed: Bool {
     let clearModifiers = footer.items[0].shortcuts.first?.modifierFlags ?? []
     let clearAllModifiers = footer.items[1].shortcuts.first?.modifierFlags ?? []
     return !modifierFlags.flags.isEmpty
@@ -19,44 +17,46 @@ struct FooterView: View {
   }
 
   var body: some View {
+    let clearAll = clearAllModifiersPressed
     VStack(spacing: 0) {
       Divider()
         .padding(.horizontal, Popup.horizontalSeparatorPadding)
-        .padding(.bottom, Popup.verticalSeparatorPadding)
+        .opacity(0.8)
 
-      ZStack {
-        FooterItemView(item: footer.items[0])
-          .invisible(!showClear)
-        FooterItemView(item: footer.items[1])
-          .invisible(!showClearAll)
-      }
-      .onChange(of: modifierFlags.flags) {
-        if clearAllModifiersPressed {
-          showClear = false
-          showClearAll = true
-          footer.items[0].isVisible = false
-          footer.items[1].isVisible = true
-          if appState.footer.selectedItem == footer.items[0] {
-            appState.navigator.select(footerItem: footer.items[1])
-          }
-        } else {
-          showClear = true
-          showClearAll = false
-          footer.items[0].isVisible = true
-          footer.items[1].isVisible = false
-          if appState.footer.selectedItem == footer.items[1] {
-            appState.navigator.select(footerItem: footer.items[0])
+      HStack(spacing: 3) {
+        // Keep both dialogs attached so keyboard commands can still present
+        // them after the user releases Shift or hides the toolbar.
+        ZStack {
+          FooterItemView(item: footer.items[0])
+            .invisible(clearAll)
+            .allowsHitTesting(!clearAll)
+          FooterItemView(item: footer.items[1])
+            .invisible(!clearAll)
+            .allowsHitTesting(clearAll)
+        }
+        .onChange(of: clearAll, initial: true) {
+          let visible = footer.items[clearAll ? 1 : 0]
+          let hidden = footer.items[clearAll ? 0 : 1]
+          visible.isVisible = true
+          hidden.isVisible = false
+          if footer.selectedItem == hidden {
+            appState.navigator.select(footerItem: visible)
           }
         }
-      }
 
-      ForEach(footer.items.suffix(from: 2)) { item in
-        FooterItemView(item: item)
+        Spacer(minLength: 0)
+        ForEach(footer.items.dropFirst(2)) { item in
+          if item.title == "quit" {
+            Divider().frame(height: 14)
+          }
+          FooterItemView(item: item)
+        }
       }
+      .padding(.vertical, 7)
     }
     .invisible(!showFooter)
-    .frame(maxHeight: showFooter ? nil : 0)
-    .padding(.bottom, showFooter ? Popup.verticalPadding : 0)
+    .allowsHitTesting(showFooter)
+    .frame(height: showFooter ? nil : 0)
     .readHeight(appState, into: \.popup.footerHeight)
   }
 }

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>MacCopy 隐私政策</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fff;
+      --ink: #191b2b;
+      --secondary: #54586e;
+      --rule: #dfdfeb;
+      --accent: #4944c3;
+      --soft: #f2f2ff;
+      --button: #4c47cb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #14141b;
+        --ink: #f1f1fa;
+        --secondary: #b5b7ca;
+        --rule: #343444;
+        --accent: #b0afff;
+        --soft: #24243e;
+        --button: #544ed6;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 1rem/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    .wrap { width: min(100% - 2.5rem, 45rem); margin: auto; }
+    h1, h2 { line-height: 1.28; text-wrap: balance; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.8rem); letter-spacing: -.035em; }
+    h2 { margin: 2.2rem 0 .8rem; font-size: 1.3rem; letter-spacing: -.015em; }
+    p { margin: .65rem 0; }
+    a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: .25rem; }
+    nav, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+    nav { padding: 1.15rem 0; border-bottom: 1px solid var(--rule); font-size: .93rem; }
+    .brand { margin-right: auto; color: var(--ink); font-size: 1.1rem; font-weight: 700; text-decoration: none; }
+    .brand::before {
+      content: ""; display: inline-block; width: .68rem; height: .68rem; margin-right: .5rem;
+      border-radius: .22rem; background: var(--accent); transform: translateY(-.03rem);
+    }
+    .intro { margin: 2.4rem 0 1.8rem; }
+    .note { padding: 1.1rem 1.25rem; border-radius: 1rem; background: var(--soft); }
+    .note > :first-child { margin-top: 0; }
+    .note > :last-child { margin-bottom: 0; }
+    .muted, footer { color: var(--secondary); }
+    footer { margin: 2.5rem 0 0; padding: 1.35rem 0 2.5rem; border-top: 1px solid var(--rule); font-size: .88rem; }
+    @media (max-width: 30rem) {
+      nav { gap: .5rem .85rem; font-size: .88rem; }
+      .intro { margin: 1.75rem 0; }
+    }
+    @media print {
+      :root { --ink: #000; --paper: #fff; --accent: #111; --secondary: #444; --soft: #eee; }
+      nav, .links { display: none; }
+      h2 { break-after: avoid; }
+      .wrap { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="网站导航">
+    <a class="brand" href="https://skysliences.github.io/MacCopy/">MacCopy</a>
+    <a href="https://skysliences.github.io/MacCopy/">支持</a>
+    <a lang="en" hreflang="en" href="https://skysliences.github.io/MacCopy/privacy-en.html">English</a>
+  </nav>
+  <main>
+    <div class="intro">
+      <h1>MacCopy 隐私政策</h1>
+      <p class="muted">更新于 <time datetime="2026-12-18">2026 年 12 月 18 日</time></p>
+    </div>
+    <div class="note">
+      <p><strong>记录剪贴板和同步到 iCloud 需要分别授权，默认均关闭。</strong>你可以只在这台 Mac 上记录和搜索，也可以随时在「设置 → 隐私」更改选择。</p>
+    </div>
+
+    <h2>什么时候会读取剪贴板？</h2>
+    <p>你允许记录后，MacCopy 在运行期间定期检查系统剪贴板的变化，读取新复制的项目，用于建立历史记录、搜索和再次粘贴。授权或恢复记录前已在剪贴板上的内容不会自动补录。你可以暂停记录、忽略下一次复制，或在「隐私」中撤回记录授权。忽略一次时只检查变化计数。停止记录不会删除已有数据，也不会自动关闭 iCloud 同步。</p>
+    <p>「存储」可选择保存的内容类型。「忽略」可按应用、剪贴板类型或正则表达式排除内容。MacCopy 会跳过带有隐藏、临时或自动生成标记的复制内容。部分应用不会标记密码等敏感信息，来源识别也可能不准确。<strong>复制密码、验证码或密钥前，建议先暂停记录。</strong></p>
+
+    <h2>本机保存哪些数据？</h2>
+    <p>记录可能包含纯文本、富文本、HTML、图片、文件路径或网址，以及同一项目的其他剪贴板格式。复制文件时，MacCopy 保存剪贴板提供的文件引用，不会为同步主动上传引用的原文件。记录中还可能有来源应用标识、首次和最近复制时间、复制次数、标题和置顶信息。MacCopy 可在本机识别图片中的文字，以便搜索。</p>
+    <p>MacCopy 将记录保存在本机的应用数据库中。全文搜索在本机运行，搜索缓存可包含标题、完整正文、文件路径和图片识别文字的<strong>明文副本</strong>。应用没有对这些副本单独加密。缓存可以从历史记录重建，删除缓存不会删除历史。请妥善保护你的设备和登录账号。</p>
+    <p>MacCopy 不向开发者服务器发送剪贴板历史或搜索词，不使用广告或第三方行为分析工具。应用偏好与全文搜索索引不通过 MacCopy 的 iCloud 同步功能上传。</p>
+
+    <h2>选择 iCloud 同步后会怎样？</h2>
+    <p>开启后，MacCopy 通过 Apple 的 CloudKit 服务，将本机已有及今后保留的记录同步到你的 Apple 账户所用的私人 iCloud 数据库，包括图片、文字和置顶记录。已开启同步并登录同一账户的其他 Mac 可接收这些记录。本机仍保留离线副本。启用前请先检查已有历史，删除不想同步的内容。</p>
+    <p>在「设置 → 隐私」更改 iCloud 选项后，须<strong>保存并退出，再重新打开</strong>才能生效。关闭同步会停止这台 Mac 后续的同步，不会清除本机、iCloud 或其他设备已有的副本。重新启用时，保留的记录可能再次同步。同步受账号、网络和 iCloud 可用空间等因素影响，变更可能延迟。相关服务适用 <a href="https://www.apple.com.cn/legal/privacy/szh/">Apple 隐私政策</a>。</p>
+
+    <h2>记录保留多久？如何删除？</h2>
+    <p>默认显示最近七个本地日历日，早期记录可以继续翻页或搜索。记录不会在七天后自动过期。按最后复制日期，每天默认最多保留 5,000 条未置顶记录。超出上限时，先删除当天最早的普通记录。降低上限会影响所有日期，包括尚未加载的历史。置顶项目不计入每日上限。</p>
+    <p>你可以逐条删除。「清除」删除所有日期的未置顶记录。按住 ⇧ 并选择底栏的「全部清除」还会删除置顶项。开启「高级」中的「退出时清除历史记录」后，正常退出会清除未置顶记录。<strong>为更改 iCloud 设置而选择「保存并退出」时，会跳过这次清除。</strong>单独开启「同时清除系统剪贴板」还会在清除历史时清空系统剪贴板。搜索索引随删除更新。其他应用已经粘贴的副本和系统备份由各自管理。</p>
+    <p><strong>启用同步期间的删除也会同步</strong>，包括退出时清除和按每日上限清理。如需一并删除云端记录，请在启用同步时先让历史下载完毕，再删除相关项目，待其他设备同步并核对结果后再关闭同步。仅关闭 iCloud 或卸载应用不会请求清除云端记录。</p>
+
+    <h2>系统权限与诊断</h2>
+    <p>自动粘贴和连续粘贴功能可能需要 macOS 的「辅助功能」权限，以便发送粘贴指令或识别粘贴快捷键。MacCopy 不将键入内容保存为按键日志。可选系统通知和声音用于提示剪贴板已更新，通知不显示剪贴板正文。你可在「系统设置」中管理这些权限。</p>
+    <p>运行日志可能包含操作类型、记录数量、错误码或应用路径等诊断信息。MacCopy 不把剪贴板正文或搜索词写入日常操作日志。若要分享日志或截图，请先检查并遮盖敏感信息。</p>
+
+    <h2>网站与联系支持</h2>
+    <p>应用内附有可离线阅读的政策。访问在线支持和政策网页时，托管服务 <a href="https://docs.github.com/zh/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> 会为安全目的记录访问者的 IP 地址。这些网页未加入广告或访问分析脚本。访问 GitHub 或提交公开议题时，适用 <a href="https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明</a>。</p>
+    <p>如有疑问，或希望查阅、更正、删除你向支持邮箱提供的信息，请联系 <a href="mailto:skykyrens@gmail.com">skykyrens@gmail.com</a>。发送邮件时，邮箱服务商和开发者会收到你的邮箱地址、邮件正文和附件。往来邮件可能保留在支持邮箱中，用于处理和跟进请求。请勿发送密码、完整历史记录或其他敏感内容。开发者无法通过支持邮箱直接管理你设备或私人 iCloud 中的记录。</p>
+  </main>
+  <footer>
+    <div class="links">
+      <a href="https://skysliences.github.io/MacCopy/">MacCopy 支持</a>
+      <a href="https://github.com/skysliences/MacCopy">项目源码</a>
+    </div>
+    <p>MacCopy 是基于开源项目 <a href="https://github.com/p0deje/Maccy">Maccy</a> 独立开发的应用，与 Apple 无隶属关系，未经 Apple 背书。Mac 和 macOS 是 Apple Inc. 在美国及其他国家和地区注册的商标。</p>
+  </footer>
+</div>
+</body>
+</html>

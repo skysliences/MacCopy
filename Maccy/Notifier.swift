@@ -12,8 +12,10 @@ class Notifier {
     }
   }
 
-  static func notify(body: String?, sound: NSSound?) {
-    guard let body else { return }
+  static func notify(sound: NSSound?) {
+    #if DEBUG
+    guard !AppDelegate.isTesting, !History.isRunningUnitTests else { return }
+    #endif
 
     authorize()
 
@@ -26,7 +28,7 @@ class Notifier {
 
       let content = UNMutableNotificationContent()
       if isAlertEnabled {
-        content.body = body
+        content.body = NSLocalizedString("ClipboardUpdated", tableName: "Privacy", comment: "")
       }
 
       let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)

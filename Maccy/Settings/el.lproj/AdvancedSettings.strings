@@ -1,9 +1,7 @@
 "Title" = "";
 "TurnOff" = "";
 "TurnOffDescription" = "";
-"TurnOffShellScript" = "";
 "TurnOffViaMenuIconDescription" = "";
-"TurnOffNextShellScript" = "";
 "ClearHistoryOnQuit" = "";
 "ClearHistoryOnQuitTooltip" = "";
 "ClearSystemClipboard" = "";

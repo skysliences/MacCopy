@@ -81,8 +81,16 @@ class HistoryItem {
   var pin: String?
   var title = ""
 
-  @Relationship(deleteRule: .cascade, inverse: \HistoryItemContent.item)
-  var contents: [HistoryItemContent] = []
+  // CloudKit may import the two ends of a relationship separately. Preserve
+  // the original relationship during migration and expose an empty list until
+  // the related records arrive.
+  @Relationship(deleteRule: .cascade, originalName: "contents", inverse: \HistoryItemContent.item)
+  private var storedContents: [HistoryItemContent]?
+
+  var contents: [HistoryItemContent] {
+    get { storedContents ?? [] }
+    set { storedContents = newValue }
+  }
 
   @Transient private var cachedDecodedImage: NSImage?
 
@@ -113,6 +121,7 @@ class HistoryItem {
           fileURL: universalClipboardImageURL
         ) {
           self.title = recognizedText
+          NotificationCenter.default.post(name: .historyItemEdited, object: self)
         }
       }
       return ""
