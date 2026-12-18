@@ -8,6 +8,9 @@ import (
 
 func TestDocument(t *testing.T) {
 	html := document()
+	if !strings.Contains(html, "Windows 本地版 · "+strings.TrimSpace(appVersion)) {
+		t.Fatal("the About dialog must show the packaged version")
+	}
 	if len(html) > 2<<20 || strings.Contains(html, "{{") || !strings.Contains(html, "default-src 'none'") || strings.Contains(html, "src=\"http") {
 		t.Fatal("expected a self-contained, offline WebView2 document under 2 MiB")
 	}

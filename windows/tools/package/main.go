@@ -5,12 +5,14 @@ import (
 	"archive/zip"
 	"crypto/sha256"
 	"debug/pe"
+	"flag"
 	"fmt"
 	"io"
 	"log"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 )
 
@@ -31,8 +33,32 @@ func check(err error) {
 	}
 }
 
+// Windows stores each version component in an unsigned 16-bit field.
+func windowsVersion(version string) (string, error) {
+	parts := strings.Split(version, ".")
+	if len(parts) == 3 {
+		for _, part := range parts {
+			n, err := strconv.ParseUint(part, 10, 16)
+			if err != nil || strconv.FormatUint(n, 10) != part {
+				return "", fmt.Errorf("invalid Windows version component %q", part)
+			}
+		}
+		return version + ".0", nil
+	}
+	return "", fmt.Errorf("expected MAJOR.MINOR.PATCH, got %q", version)
+}
+
 func main() {
-	run("", "generate", ".")
+	resourcesOnly := flag.Bool("resources-only", false, "generate Windows resources without building the archives")
+	flag.Parse()
+	raw, err := os.ReadFile("VERSION")
+	check(err)
+	version, err := windowsVersion(strings.TrimSpace(string(raw)))
+	check(err)
+	run("", "tool", "go-winres", "make", "--arch", "amd64,arm64", "--file-version", version, "--product-version", version)
+	if *resourcesOnly {
+		return
+	}
 	run("", "test", "./...")
 	var sums strings.Builder
 	for _, target := range []struct {

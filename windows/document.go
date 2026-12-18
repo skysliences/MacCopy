@@ -7,7 +7,10 @@ import (
 	"strings"
 )
 
-//go:generate go tool go-winres make --arch amd64,arm64
+//go:generate go run ./tools/package -resources-only
+
+//go:embed VERSION
+var appVersion string
 
 //go:embed ui/index.html
 var template string
@@ -30,6 +33,7 @@ var iconPNG []byte
 // NavigateToString loads this single document without a web server or local files.
 func document() string {
 	js := strings.ReplaceAll(script+"\n"+actions+"\n"+preferences, "\r\n", "\n")
+	js = strings.ReplaceAll(js, "{{VERSION}}", strings.TrimSpace(appVersion))
 	hash := sha256.Sum256([]byte(js))
 	return strings.NewReplacer(
 		"{{CSS}}", styles, "{{JS}}", js, "{{ICON}}", base64.StdEncoding.EncodeToString(iconPNG),

@@ -14,7 +14,7 @@ function privacy() {
 }
 function about() {
   const p = make('div');
-  p.append(logo('Windows 本地版 · 1.3.0'),
+  p.append(logo('Windows 本地版 · {{VERSION}}'),
     make('p','',cfg.shortcut + ' 打开历史，输入关键词搜索，按回车复制。\nAlt+P 置顶，Ctrl+空格预览，F2 编辑，Alt+Delete 删除。\n按住 Ctrl 或 Shift 多选，回车后依次按 Ctrl+V 粘贴。'),
     make('p','note','基于 Alex Rodionov 和社区贡献者的 Maccy 开发，采用 MIT 许可。许可和第三方声明随发行包提供。'));
   promptBox('关于',p,'完成');

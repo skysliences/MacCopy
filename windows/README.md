@@ -70,3 +70,22 @@ go run ./tools/package
 界面回归测试可使用已安装的 Node.js、Playwright 和 Chromium 运行 `node tools/ui-test.cjs`。可设置 `CHROME_PATH` 指定浏览器。脚本使用模拟数据和隔离的临时配置。Windows 上的 `go test ./...` 还包含路径恢复、Win32 结构和 OCR 测试。发布前请在目标系统验证托盘唤起、中文输入、文本和截图回贴、文件引用、暂停恢复、重启持久化及多屏缩放。
 
 基于 Maccy / MacCopy 开发。发行包包含 `LICENSE` 和 `ThirdPartyNotices.txt`。
+
+## GitHub Actions 自动打包
+
+[Package Windows](https://github.com/skysliences/MacCopy/actions/workflows/windows.yml) 在 Windows 上运行测试，打包 x64 和 ARM64 两个便携版，并校验 SHA-256。每次成功构建的两个 ZIP 文件和 `SHA256SUMS.txt` 都可以在运行页面的 **Artifacts** 中下载，保留 30 天。
+
+| 触发方式 | 使用的版本号 | 结果 |
+| --- | --- | --- |
+| 向 `main` 推送 Windows 代码、应用图标、许可证或本工作流的修改 | `windows/VERSION` | 生成测试包 |
+| 在 Actions 中选择 **Package Windows → Run workflow** | 可填写 `X.Y.Z`，留空使用 `windows/VERSION` | 仅生成测试包 |
+| 推送 `windows-vX.Y.Z` 标签 | 标签中的 `X.Y.Z` | 测试和校验成功后自动创建 [GitHub Release](https://github.com/skysliences/MacCopy/releases)，附上两个 ZIP 和校验文件 |
+
+例如，要正式发布 1.3.0，在需要发布的提交上执行以下命令。请先确认当前提交和目标仓库。已发布的版本不会被覆盖。
+
+```sh
+git tag windows-v1.3.0
+git push https://github.com/skysliences/MacCopy.git refs/tags/windows-v1.3.0
+```
+
+版本号由三段 0 至 65535 的整数构成，不带前导零。程序「关于」页面显示 `X.Y.Z`，EXE 的文件版本和产品版本为 `X.Y.Z.0`。指定版本只影响当次构建。要调整本地和主分支的默认版本，修改 `windows/VERSION`。
