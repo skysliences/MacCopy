@@ -1,4 +1,29 @@
-# MacCopy 上架检查
+# MacCopy 发布与上架检查
+
+## 双平台发布
+
+macOS 和 Windows 共用一个 `vX.Y.Z` 标签。[v1.0.1](https://github.com/skysliences/MacCopy/releases/tag/v1.0.1) 沿用原来两个平台标签指向的同一提交和四个已发布的安装包。后续版本从包含新工作流的 `main` 发布。
+
+发布前可在 Actions 中选择 [Release MacCopy](https://github.com/skysliences/MacCopy/actions/workflows/release.yml) → **Run workflow**，选择 `main`，填写必填的 `X.Y.Z` 版本号（不带 `v`）。手动运行会同时验证两个平台，不会创建 GitHub Release。
+
+正式发布时，确认当前提交和目标仓库后，推送一个新标签。例如，下一个版本若为 1.0.2，可执行以下命令。
+
+```sh
+git tag v1.0.2
+git push https://github.com/skysliences/MacCopy.git refs/tags/v1.0.2
+```
+
+[发布工作流](https://github.com/skysliences/MacCopy/actions/workflows/release.yml) 使用标签中的 `X.Y.Z`，在同一个提交上并行测试和构建两个平台。只有两边都成功并通过校验后，工作流才会创建一个 [GitHub Release](https://github.com/skysliences/MacCopy/releases)，附上以下五个文件。
+
+| 文件 | 用途 |
+| --- | --- |
+| `MacCopy-macOS-Universal.dmg` | macOS 14 及以上，适用于 Apple 芯片和 Intel |
+| `MacCopy-macOS-Universal.zip` | 与 DMG 中相同的 macOS 应用 |
+| `MacCopy-Windows-x64.zip` | Windows 10 / 11，适用于 Intel 和 AMD 的 64 位电脑 |
+| `MacCopy-Windows-ARM64.zip` | Windows 10 / 11，适用于 Windows on ARM 设备 |
+| `SHA256SUMS.txt` | 上述四个文件的 SHA-256 校验值 |
+
+向 `main` 推送相关改动或手动运行 [Package macOS](https://github.com/skysliences/MacCopy/actions/workflows/macos.yml) 和 [Package Windows](https://github.com/skysliences/MacCopy/actions/workflows/windows.yml) 时，只生成对应平台的测试包。Windows 的构建和使用方法见 [Windows 本地版说明](../windows/README.md)。
 
 ## macOS 本地版自动打包
 
@@ -10,18 +35,10 @@
 | --- | --- | --- |
 | `main` 收到 macOS 应用、工程、单元测试、打包脚本或工作流改动 | 工程中的 `MARKETING_VERSION` | 构建产物保留 30 天 |
 | 在 Actions 选择 **Package macOS → Run workflow** | 可填写 `X.Y.Z`，留空使用工程版本 | 只生成测试包，保留 30 天 |
-| 推送 `macos-vX.Y.Z` 标签 | 标签中的 `X.Y.Z` | 检查通过后创建 [GitHub Release](https://github.com/skysliences/MacCopy/releases)，附上 DMG、ZIP 和校验文件 |
 
 本地运行 `scripts/package-macos.sh`，输出到 `build/macos/`。可以在命令后指定版本号，例如 `scripts/package-macos.sh 1.0.1`。指定版本不修改工程文件。CI 使用工作流运行编号作为构建号。
 
-正式发布本地版时，先确认当前提交和版本号，再推送独立的 macOS 标签。例如发布 1.0.1 时执行以下命令。
-
-```sh
-git tag macos-v1.0.1
-git push https://github.com/skysliences/MacCopy.git refs/tags/macos-v1.0.1
-```
-
-这个工作流使用临时签名和独立标识 `io.github.skysliences.MacCopy.local`，仅在本机保存历史，不启用 iCloud 或推送。应用未经 Apple 公证，macOS 可能阻止打开。工作流不读取 Apple 证书、不提交 App Store，也不触发 Windows 版发布。需要 iCloud 和商店分发时，使用下方的 Apple 签名归档流程。
+macOS 本地版使用临时签名和独立标识 `io.github.skysliences.MacCopy.local`，仅在本机保存历史，不启用 iCloud 或推送。应用未经 Apple 公证，macOS 可能阻止打开。自动打包和发布流程不读取 Apple 证书，也不提交 App Store。需要 iCloud 和商店分发时，使用下方的 Apple 签名归档流程。
 
 ## 构建与验证
 

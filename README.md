@@ -2,7 +2,7 @@
 
 # MacCopy
 
-[简体中文](README.zh-CN.md) · [Windows local edition](windows/README.md) · [Support](https://skysliences.github.io/MacCopy/#en) · [Privacy](https://skysliences.github.io/MacCopy/privacy-en.html)
+[简体中文](README.zh-CN.md) · [Download for macOS and Windows](https://github.com/skysliences/MacCopy/releases/latest) · [Windows local edition](windows/README.md) · [Support](https://skysliences.github.io/MacCopy/#en) · [Privacy](https://skysliences.github.io/MacCopy/privacy-en.html)
 
 A native macOS clipboard history with a searchable timeline. Press **⇧⌘C** to open the menu, type to search, and press **Return** to copy. MacCopy is an independent fork of [Maccy](https://github.com/p0deje/Maccy).
 
@@ -36,9 +36,13 @@ xcodebuild -project Maccy.xcodeproj -scheme Maccy -destination 'platform=macOS' 
 
 The test target uses an in-memory store and a private pasteboard. The screenshots above use synthetic data. Regenerate icon assets on macOS with `xcrun swift scripts/render-icon.swift`.
 
-## Automated macOS builds
+## Automated builds and releases
 
-[Package macOS](https://github.com/skysliences/MacCopy/actions/workflows/macos.yml) runs the unit tests and builds a universal DMG and ZIP for Apple silicon and Intel. The local edition uses its own sandbox and stores history on this Mac without iCloud. It uses an ad hoc signature and has no Apple notarization, so macOS may block it from opening. Main branch and manual runs produce test artifacts. Pushing a `macos-vX.Y.Z` tag publishes a [GitHub Release](https://github.com/skysliences/MacCopy/releases).
+Push a single `vX.Y.Z` tag to start the [release workflow](https://github.com/skysliences/MacCopy/actions/workflows/release.yml). It tests and builds macOS and Windows in parallel. Once both builds pass verification, it publishes one [GitHub Release](https://github.com/skysliences/MacCopy/releases) with a universal macOS DMG and ZIP, Windows x64 and ARM64 ZIPs, and one `SHA256SUMS.txt` covering all four downloads.
+
+The macOS local edition supports Apple silicon and Intel. It uses its own sandbox and stores history on this Mac without iCloud. It uses an ad hoc signature and has no Apple notarization, so macOS may block it from opening. The Windows builds are unsigned and require the Microsoft Edge WebView2 Runtime.
+
+[Package macOS](https://github.com/skysliences/MacCopy/actions/workflows/macos.yml) and [Package Windows](https://github.com/skysliences/MacCopy/actions/workflows/windows.yml) produce test artifacts for relevant changes on `main` and for manual runs.
 
 ## License and contact
 

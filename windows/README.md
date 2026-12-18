@@ -4,7 +4,7 @@ Windows 10 / 11 剪贴板管理器。界面沿用 MacCopy 的日期时间线、�
 
 ## 开始使用
 
-1. Intel 或 AMD 的 64 位电脑选择 `MacCopy-Windows-x64.zip`，Windows on ARM 设备选择 `MacCopy-Windows-ARM64.zip`。将压缩包解压到本机，双击 `MacCopy.exe`。无需管理员权限。此构建未签名。
+1. 在 [v1.0.1 下载页](https://github.com/skysliences/MacCopy/releases/tag/v1.0.1) 选择对应的压缩包。Intel 或 AMD 的 64 位电脑选择 `MacCopy-Windows-x64.zip`，Windows on ARM 设备选择 `MacCopy-Windows-ARM64.zip`。解压到本机，双击 `MacCopy.exe`。无需管理员权限。此构建未签名。
 2. 界面需要 Microsoft Edge WebView2 运行时。若启动时提示缺少组件，可使用[微软提供的 Evergreen 安装程序](https://developer.microsoft.com/microsoft-edge/webview2/#download)。
 3. 首次运行时，选择本地目录，按需开启「记录剪贴板历史」。默认关闭，只记录授权后的新复制。关闭历史窗口后程序驻留托盘，右键托盘图标可暂停、忽略下一次复制、打开设置或退出。
 4. 复制一段示例文字，按 **Ctrl+Shift+C** 打开历史。输入关键词搜索，用上下键选择，按 Enter 重新复制。若快捷键冲突，点击托盘图标，在「设置 → 通用」中更换。
@@ -79,13 +79,7 @@ go run ./tools/package
 | --- | --- | --- |
 | 向 `main` 推送 Windows 代码、应用图标、许可证或本工作流的修改 | `windows/VERSION` | 生成测试包 |
 | 在 Actions 中选择 **Package Windows → Run workflow** | 可填写 `X.Y.Z`，留空使用 `windows/VERSION` | 仅生成测试包 |
-| 推送 `windows-vX.Y.Z` 标签 | 标签中的 `X.Y.Z` | 测试和校验成功后自动创建 [GitHub Release](https://github.com/skysliences/MacCopy/releases)，附上两个 ZIP 和校验文件 |
 
-例如，要正式发布 1.0.1，在需要发布的提交上执行以下命令。请先确认当前提交和目标仓库。已发布的版本不会被覆盖。
-
-```sh
-git tag windows-v1.0.1
-git push https://github.com/skysliences/MacCopy.git refs/tags/windows-v1.0.1
-```
+正式发布时，macOS 和 Windows 共用一个 `vX.Y.Z` 标签，例如 `v1.0.1`。[发布工作流](https://github.com/skysliences/MacCopy/actions/workflows/release.yml) 并行测试和构建两个平台。两边都通过校验后，同一个 [GitHub Release](https://github.com/skysliences/MacCopy/releases) 会提供两个 Windows ZIP、macOS 通用版 DMG 和 ZIP，以及一份覆盖四个文件的 `SHA256SUMS.txt`。详见[双平台发布说明](https://github.com/skysliences/MacCopy/blob/main/docs/release.md#双平台发布)。
 
 版本号由三段 0 至 65535 的整数构成，不带前导零。程序「关于」页面显示 `X.Y.Z`，EXE 的文件版本和产品版本为 `X.Y.Z.0`。指定版本只影响当次构建。要调整本地和主分支的默认版本，修改 `windows/VERSION`。

@@ -2,7 +2,7 @@
 
 # MacCopy
 
-[English](README.md) · [Windows 本地版](windows/README.md) · [使用帮助](https://skysliences.github.io/MacCopy/) · [隐私政策](https://skysliences.github.io/MacCopy/privacy.html)
+[English](README.md) · [下载最新版（macOS 和 Windows）](https://github.com/skysliences/MacCopy/releases/latest) · [Windows 本地版](windows/README.md) · [使用帮助](https://skysliences.github.io/MacCopy/) · [隐私政策](https://skysliences.github.io/MacCopy/privacy.html)
 
 MacCopy 是基于 [Maccy](https://github.com/p0deje/Maccy) 独立开发的 macOS 剪贴板管理工具。按 **⇧⌘C** 打开历史，直接输入关键词即可搜索，按回车重新复制。
 
@@ -22,7 +22,11 @@ MacCopy 是基于 [Maccy](https://github.com/p0deje/Maccy) 独立开发的 macOS
 
 ## 构建与发布
 
-[Package macOS](https://github.com/skysliences/MacCopy/actions/workflows/macos.yml) 自动测试并打包适用于 Apple 芯片和 Intel 的通用版，提供 DMG、ZIP 和 SHA-256 校验文件。该版本使用独立沙盒，仅在本机保存历史，不支持 iCloud。应用使用临时签名，未经 Apple 公证，macOS 可能阻止打开。[自动打包和版本发布说明](docs/release.md#macos-本地版自动打包)
+推送一个 `vX.Y.Z` 标签后，[发布工作流](https://github.com/skysliences/MacCopy/actions/workflows/release.yml) 会并行测试和构建 macOS 与 Windows 版。两边都通过校验后，工作流创建一个 [GitHub Release](https://github.com/skysliences/MacCopy/releases)，提供 macOS 通用版 DMG 和 ZIP、Windows x64 和 ARM64 便携版 ZIP，以及一份覆盖四个文件的 `SHA256SUMS.txt`。
+
+macOS 本地版适用于 Apple 芯片和 Intel，使用独立沙盒，仅在本机保存历史，不支持 iCloud。应用使用临时签名，未经 Apple 公证，macOS 可能阻止打开。Windows 版未签名，需要 Microsoft Edge WebView2 运行时。
+
+[Package macOS](https://github.com/skysliences/MacCopy/actions/workflows/macos.yml) 和 [Package Windows](https://github.com/skysliences/MacCopy/actions/workflows/windows.yml) 在 `main` 收到相关改动或手动运行时只生成测试包。详见[自动打包和版本发布说明](docs/release.md#双平台发布)。
 
 运行环境为 macOS 14 或更高版本。用新版 Xcode 打开 `Maccy.xcodeproj`，选择 `Maccy` 方案。工程和模块保留原名称，构建产物为 `MacCopy.app`。使用自己的团队和 Bundle ID 填写本机的 `Maccy/Signing.local.xcconfig`。此文件受 Git 忽略。配置方法见 [iCloud 与索引说明](docs/history-icloud.zh-CN.md) 和 [发布清单](docs/release.md)。
 
