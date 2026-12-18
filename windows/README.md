@@ -81,11 +81,11 @@ go run ./tools/package
 | 在 Actions 中选择 **Package Windows → Run workflow** | 可填写 `X.Y.Z`，留空使用 `windows/VERSION` | 仅生成测试包 |
 | 推送 `windows-vX.Y.Z` 标签 | 标签中的 `X.Y.Z` | 测试和校验成功后自动创建 [GitHub Release](https://github.com/skysliences/MacCopy/releases)，附上两个 ZIP 和校验文件 |
 
-例如，要正式发布 1.3.0，在需要发布的提交上执行以下命令。请先确认当前提交和目标仓库。已发布的版本不会被覆盖。
+例如，要正式发布 1.0.1，在需要发布的提交上执行以下命令。请先确认当前提交和目标仓库。已发布的版本不会被覆盖。
 
 ```sh
-git tag windows-v1.3.0
-git push https://github.com/skysliences/MacCopy.git refs/tags/windows-v1.3.0
+git tag windows-v1.0.1
+git push https://github.com/skysliences/MacCopy.git refs/tags/windows-v1.0.1
 ```
 
 版本号由三段 0 至 65535 的整数构成，不带前导零。程序「关于」页面显示 `X.Y.Z`，EXE 的文件版本和产品版本为 `X.Y.Z.0`。指定版本只影响当次构建。要调整本地和主分支的默认版本，修改 `windows/VERSION`。

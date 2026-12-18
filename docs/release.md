@@ -12,13 +12,13 @@
 | 在 Actions 选择 **Package macOS → Run workflow** | 可填写 `X.Y.Z`，留空使用工程版本 | 只生成测试包，保留 30 天 |
 | 推送 `macos-vX.Y.Z` 标签 | 标签中的 `X.Y.Z` | 检查通过后创建 [GitHub Release](https://github.com/skysliences/MacCopy/releases)，附上 DMG、ZIP 和校验文件 |
 
-本地运行 `scripts/package-macos.sh`，输出到 `build/macos/`。可以在命令后指定版本号，例如 `scripts/package-macos.sh 2.8.0`。指定版本不修改工程文件。CI 使用工作流运行编号作为构建号。
+本地运行 `scripts/package-macos.sh`，输出到 `build/macos/`。可以在命令后指定版本号，例如 `scripts/package-macos.sh 1.0.1`。指定版本不修改工程文件。CI 使用工作流运行编号作为构建号。
 
-正式发布本地版时，先确认当前提交和版本号，再推送独立的 macOS 标签。例如发布 2.8.0 时执行以下命令。
+正式发布本地版时，先确认当前提交和版本号，再推送独立的 macOS 标签。例如发布 1.0.1 时执行以下命令。
 
 ```sh
-git tag macos-v2.8.0
-git push https://github.com/skysliences/MacCopy.git refs/tags/macos-v2.8.0
+git tag macos-v1.0.1
+git push https://github.com/skysliences/MacCopy.git refs/tags/macos-v1.0.1
 ```
 
 这个工作流使用临时签名和独立标识 `io.github.skysliences.MacCopy.local`，仅在本机保存历史，不启用 iCloud 或推送。应用未经 Apple 公证，macOS 可能阻止打开。工作流不读取 Apple 证书、不提交 App Store，也不触发 Windows 版发布。需要 iCloud 和商店分发时，使用下方的 Apple 签名归档流程。
