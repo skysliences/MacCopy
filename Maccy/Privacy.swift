@@ -64,9 +64,44 @@ private struct AccessChoice: View {
   }
 }
 
+private enum PrivacyCopy {
+  #if MACCOPY_LOCAL
+  static let welcome = Text("WelcomeLocal", tableName: "Privacy")
+  static let warning = Text("WarningLocal", tableName: "Privacy")
+  static let deleteHelp = Text("DeleteHelpLocal", tableName: "Privacy")
+  #else
+  static let welcome = Text("Welcome", tableName: "Privacy")
+  static let warning = Text("Warning", tableName: "Privacy")
+  static let deleteHelp = Text("DeleteHelp", tableName: "Privacy")
+  #endif
+}
+
+#if MACCOPY_LOCAL
+private struct LocalStorageNotice: View {
+  var body: some View {
+    HStack(spacing: 13) {
+      Image(systemName: "internaldrive")
+        .foregroundStyle(Color.accentColor)
+        .frame(width: 34, height: 34)
+        .background(Color.accentColor.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+        .accessibilityHidden(true)
+      Text("CloudLocal", tableName: "StorageSettings")
+        .font(.callout)
+        .foregroundStyle(.secondary)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+  }
+}
+#endif
+
 struct PrivacyWelcome: View {
   @State private var capture = false
+  #if MACCOPY_LOCAL
+  private let sync = false
+  #else
   @State private var sync = false
+  #endif
   let finish: (Bool, Bool) -> Void
 
   var body: some View {
@@ -78,18 +113,22 @@ struct PrivacyWelcome: View {
         VStack(alignment: .leading, spacing: 3) {
           Text(verbatim: "MacCopy")
             .font(.system(size: 25, weight: .bold, design: .rounded))
-          Text("Welcome", tableName: "Privacy").foregroundStyle(.secondary)
+          PrivacyCopy.welcome.foregroundStyle(.secondary)
         }
       }
       VStack(spacing: 16) {
         AccessChoice(symbol: "doc.on.clipboard", title: "Capture", detail: "CaptureDetail", isOn: $capture)
         Divider()
+        #if MACCOPY_LOCAL
+        LocalStorageNotice()
+        #else
         AccessChoice(symbol: "icloud", title: "Sync", detail: "SyncDetail", isOn: $sync)
+        #endif
       }
       .padding(18)
       .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
       .overlay(RoundedRectangle(cornerRadius: 16).stroke(.quaternary))
-      Text("Warning", tableName: "Privacy").font(.callout)
+      PrivacyCopy.warning.font(.callout)
         .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
       HStack {
         PolicyLinks()
@@ -114,9 +153,11 @@ struct PrivacyWelcome: View {
 
 struct PrivacySettingsPane: View {
   @Default(.captureConsent) private var capture
+  #if !MACCOPY_LOCAL
   @Default(.cloudSyncConsent) private var sync
   @State private var confirmChange = false
   @State private var proposedSync = false
+  #endif
 
   var body: some View {
     VStack(alignment: .leading, spacing: 16) {
@@ -127,6 +168,9 @@ struct PrivacySettingsPane: View {
                      Defaults[.ignoreEvents] = false
                    }))
       Divider()
+      #if MACCOPY_LOCAL
+      LocalStorageNotice()
+      #else
       AccessChoice(symbol: "icloud", title: "Sync", detail: "SyncDetail",
                    isOn: Binding(get: { sync }, set: { value in
                      proposedSync = value
@@ -136,9 +180,10 @@ struct PrivacySettingsPane: View {
         .font(.callout.weight(.medium))
         .foregroundStyle(.secondary)
         .padding(.leading, 47)
+      #endif
       Divider()
-      Text("Warning", tableName: "Privacy").fixedSize(horizontal: false, vertical: true)
-      Text("DeleteHelp", tableName: "Privacy").fixedSize(horizontal: false, vertical: true)
+      PrivacyCopy.warning.fixedSize(horizontal: false, vertical: true)
+      PrivacyCopy.deleteHelp.fixedSize(horizontal: false, vertical: true)
       PolicyLinks()
       HStack {
         Link(destination: URL(string: "mailto:skykyrens@gmail.com")!) {
@@ -154,6 +199,7 @@ struct PrivacySettingsPane: View {
     .padding(24)
     .frame(width: 502)
     .background(Color(nsColor: .windowBackgroundColor))
+    #if !MACCOPY_LOCAL
     .alert(Text("ChangeSync", tableName: "Privacy"), isPresented: $confirmChange) {
       Button { AppState.shared.appDelegate?.applySyncChange(enabled: proposedSync) } label: {
         Text("SaveQuit", tableName: "Privacy")
@@ -166,5 +212,6 @@ struct PrivacySettingsPane: View {
         Text("Disabling", tableName: "Privacy")
       }
     }
+    #endif
   }
 }

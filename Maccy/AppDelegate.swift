@@ -60,7 +60,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     let welcome = PrivacyWelcome { [weak self] capture, cloud in
       guard let self, welcomeWindow != nil else { return }
       Defaults[.captureConsent] = capture
+      #if !MACCOPY_LOCAL
       Defaults[.cloudSyncConsent] = cloud
+      #endif
       Defaults[.privacySetupComplete] = true
       welcomeWindow?.close()
       welcomeWindow = nil
@@ -173,12 +175,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     return true
   }
 
+  #if !MACCOPY_LOCAL
   func applySyncChange(enabled: Bool) {
     Clipboard.shared.stop()
     Defaults[.cloudSyncConsent] = enabled
     quittingForSyncChange = true
     NSApp.terminate(nil)
   }
+  #endif
 
   func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
     guard panel != nil, !quittingForSyncChange, Defaults[.clearOnQuit] else { return .terminateNow }

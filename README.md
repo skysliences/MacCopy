@@ -36,6 +36,10 @@ xcodebuild -project Maccy.xcodeproj -scheme Maccy -destination 'platform=macOS' 
 
 The test target uses an in-memory store and a private pasteboard. The screenshots above use synthetic data. Regenerate icon assets on macOS with `xcrun swift scripts/render-icon.swift`.
 
+## Automated macOS builds
+
+[Package macOS](https://github.com/skysliences/MacCopy/actions/workflows/macos.yml) runs the unit tests and builds a universal DMG and ZIP for Apple silicon and Intel. The local edition uses its own sandbox and stores history on this Mac without iCloud. It uses an ad hoc signature and has no Apple notarization, so macOS may block it from opening. Main branch and manual runs produce test artifacts. Pushing a `macos-vX.Y.Z` tag publishes a [GitHub Release](https://github.com/skysliences/MacCopy/releases).
+
 ## License and contact
 
 MacCopy is based on [Maccy](https://github.com/p0deje/Maccy/tree/4f63376667ef8f104f3e211d615551b1983df0ef) by Alex Rodionov and contributors. The [MIT license](LICENSE) and [third-party notices](Maccy/ThirdPartyNotices.txt) are included with the app. Mac is a trademark of Apple Inc., registered in the U.S. and other countries and regions. This project is independent of Apple and the upstream Maccy team.

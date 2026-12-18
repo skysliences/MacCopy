@@ -1,5 +1,8 @@
 "Privacy" = "Privacy";
 "Welcome" = "Choose what to save and where to keep it.";
+"WelcomeLocal" = "Choose whether to save clipboard history on this Mac.";
+"WarningLocal" = "Unmarked passwords and other sensitive text may be saved. Pause before copying secrets or exclude apps in Settings. You can turn off recording at any time in Privacy.";
+"DeleteHelpLocal" = "To delete all history on this Mac, including pinned items, hold Shift and choose Clear All in the bottom bar.";
 "Capture" = "Save clipboard history";
 "CaptureDetail" = "When running, MacCopy saves new copies of text, images and file references with their source app and time. It builds a searchable text index on this Mac.";
 "Sync" = "Sync with private iCloud";

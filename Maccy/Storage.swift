@@ -75,7 +75,12 @@ final class Storage {
     #endif
 
     cloudSyncRequestedAtLaunch = Defaults[.privacySetupComplete] && Defaults[.cloudSyncConsent]
+    #if MACCOPY_LOCAL
+    // Ignore any previous opt-in without changing the other build's preference.
+    cloudIdentifier = nil
+    #else
     cloudIdentifier = cloudSyncRequestedAtLaunch && !config.isStoredInMemoryOnly ? Self.entitledContainer : nil
+    #endif
     if let cloudIdentifier {
       #if DEBUG
       if CommandLine.arguments.contains("-initialize-cloudkit-schema") {

@@ -1,5 +1,26 @@
 # MacCopy 上架检查
 
+## macOS 本地版自动打包
+
+[Package macOS](https://github.com/skysliences/MacCopy/actions/workflows/macos.yml) 使用 Xcode 运行 `MaccyTests`，编译同时包含 arm64 和 x86_64 的 Release 版 `MacCopy.app`，检查应用资源、签名和沙盒权限，再生成 DMG、ZIP 和 `SHA256SUMS.txt`。两种格式包含相同的应用，适用于 macOS 14 及以上版本。
+
+| 触发方式 | 版本号 | 结果 |
+| --- | --- | --- |
+| `main` 收到 macOS 应用、工程、单元测试、打包脚本或工作流改动 | 工程中的 `MARKETING_VERSION` | 构建产物保留 30 天 |
+| 在 Actions 选择 **Package macOS → Run workflow** | 可填写 `X.Y.Z`，留空使用工程版本 | 只生成测试包，保留 30 天 |
+| 推送 `macos-vX.Y.Z` 标签 | 标签中的 `X.Y.Z` | 检查通过后创建 [GitHub Release](https://github.com/skysliences/MacCopy/releases)，附上 DMG、ZIP 和校验文件 |
+
+本地运行 `scripts/package-macos.sh`，输出到 `build/macos/`。可以在命令后指定版本号，例如 `scripts/package-macos.sh 2.8.0`。指定版本不修改工程文件。CI 使用工作流运行编号作为构建号。
+
+正式发布本地版时，先确认当前提交和版本号，再推送独立的 macOS 标签。例如发布 2.8.0 时执行以下命令。
+
+```sh
+git tag macos-v2.8.0
+git push https://github.com/skysliences/MacCopy.git refs/tags/macos-v2.8.0
+```
+
+这个工作流使用临时签名和独立标识 `io.github.skysliences.MacCopy.local`，仅在本机保存历史，不启用 iCloud 或推送。应用未经 Apple 公证，macOS 可能阻止打开。工作流不读取 Apple 证书、不提交 App Store，也不触发 Windows 版发布。需要 iCloud 和商店分发时，使用下方的 Apple 签名归档流程。
+
 ## 构建与验证
 
 1. 在已获授权的 Apple Developer 团队下配置 [签名与 iCloud](history-icloud.zh-CN.md)。升级已有版本前核对 Bundle ID、容器和数据路径。保留 `Maccy` 的工程、模块及本机数据库目录名以兼容已有数据。请勿将私钥、描述文件、测试记录或个人签名配置提交到仓库。

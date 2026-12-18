@@ -22,6 +22,8 @@ MacCopy 是基于 [Maccy](https://github.com/p0deje/Maccy) 独立开发的 macOS
 
 ## 构建与发布
 
+[Package macOS](https://github.com/skysliences/MacCopy/actions/workflows/macos.yml) 自动测试并打包适用于 Apple 芯片和 Intel 的通用版，提供 DMG、ZIP 和 SHA-256 校验文件。该版本使用独立沙盒，仅在本机保存历史，不支持 iCloud。应用使用临时签名，未经 Apple 公证，macOS 可能阻止打开。[自动打包和版本发布说明](docs/release.md#macos-本地版自动打包)
+
 运行环境为 macOS 14 或更高版本。用新版 Xcode 打开 `Maccy.xcodeproj`，选择 `Maccy` 方案。工程和模块保留原名称，构建产物为 `MacCopy.app`。使用自己的团队和 Bundle ID 填写本机的 `Maccy/Signing.local.xcconfig`。此文件受 Git 忽略。配置方法见 [iCloud 与索引说明](docs/history-icloud.zh-CN.md) 和 [发布清单](docs/release.md)。
 
 [MIT 许可](LICENSE) 和 [第三方声明](Maccy/ThirdPartyNotices.txt) 随应用分发。感谢原作者 Alex Rodionov 及社区贡献者。Mac 是 Apple Inc. 在美国及其他国家和地区注册的商标。本项目独立于 Apple 和 Maccy 原团队。
