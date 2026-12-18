@@ -2,7 +2,7 @@
 
 # MacCopy
 
-[简体中文](README.zh-CN.md) · [Support](https://skysliences.github.io/MacCopy/#en) · [Privacy](https://skysliences.github.io/MacCopy/privacy-en.html)
+[简体中文](README.zh-CN.md) · [Windows local edition](windows/README.md) · [Support](https://skysliences.github.io/MacCopy/#en) · [Privacy](https://skysliences.github.io/MacCopy/privacy-en.html)
 
 A native macOS clipboard history with a searchable timeline. Press **⇧⌘C** to open the menu, type to search, and press **Return** to copy. MacCopy is an independent fork of [Maccy](https://github.com/p0deje/Maccy).
 

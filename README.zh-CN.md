@@ -2,7 +2,7 @@
 
 # MacCopy
 
-[English](README.md) · [使用帮助](https://skysliences.github.io/MacCopy/) · [隐私政策](https://skysliences.github.io/MacCopy/privacy.html)
+[English](README.md) · [Windows 本地版](windows/README.md) · [使用帮助](https://skysliences.github.io/MacCopy/) · [隐私政策](https://skysliences.github.io/MacCopy/privacy.html)
 
 MacCopy 是基于 [Maccy](https://github.com/p0deje/Maccy) 独立开发的 macOS 剪贴板管理工具。按 **⇧⌘C** 打开历史，直接输入关键词即可搜索，按回车重新复制。
 

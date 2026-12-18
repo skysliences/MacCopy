@@ -1,0 +1,79 @@
+// Run "go run ./tools/package" from windows/ to build both portable archives.
+package main
+
+import (
+	"archive/zip"
+	"crypto/sha256"
+	"debug/pe"
+	"fmt"
+	"io"
+	"log"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+)
+
+func run(arch string, args ...string) {
+	cmd := exec.Command("go", args...)
+	if arch != "" {
+		cmd.Env = append(os.Environ(), "GOOS=windows", "GOARCH="+arch, "CGO_ENABLED=0")
+	}
+	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
+	if err := cmd.Run(); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func check(err error) {
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+func main() {
+	run("", "generate", ".")
+	run("", "test", "./...")
+	var sums strings.Builder
+	for _, target := range []struct {
+		arch, tag string
+		machine   uint16
+	}{
+		{"amd64", "x64", pe.IMAGE_FILE_MACHINE_AMD64},
+		{"arm64", "ARM64", pe.IMAGE_FILE_MACHINE_ARM64},
+	} {
+		name := "MacCopy-Windows-" + target.tag
+		folder := filepath.Join("dist", name)
+		check(os.MkdirAll(folder, 0755))
+		exe := filepath.Join(folder, "MacCopy.exe")
+		run(target.arch, "build", "-trimpath", "-buildvcs=false", "-ldflags=-s -w -H=windowsgui", "-o", exe, ".")
+		bin, err := pe.Open(exe)
+		check(err)
+		header, ok := bin.OptionalHeader.(*pe.OptionalHeader64)
+		if !ok || header.Subsystem != pe.IMAGE_SUBSYSTEM_WINDOWS_GUI || bin.FileHeader.Machine != target.machine || bin.Section(".rsrc") == nil {
+			log.Fatal("wrong Windows target, subsystem or missing resources in ", exe)
+		}
+		check(bin.Close())
+		file, err := os.Create(folder + ".zip")
+		check(err)
+		hash := sha256.New()
+		archive := zip.NewWriter(io.MultiWriter(file, hash))
+		for _, source := range []string{exe, "README.md", "../LICENSE", "ThirdPartyNotices.txt"} {
+			b, err := os.ReadFile(source)
+			check(err)
+			base := filepath.Base(source)
+			if source != exe {
+				check(os.WriteFile(filepath.Join(folder, base), b, 0644))
+			}
+			dest, err := archive.Create(base)
+			check(err)
+			_, err = dest.Write(b)
+			check(err)
+		}
+		check(archive.Close())
+		check(file.Close())
+		fmt.Fprintf(&sums, "%x  %s.zip\n", hash.Sum(nil), name)
+	}
+	check(os.WriteFile(filepath.Join("dist", "SHA256SUMS.txt"), []byte(sums.String()), 0644))
+	fmt.Print(sums.String())
+}

@@ -1,0 +1,19 @@
+package main
+
+import (
+	"os"
+	"strings"
+	"testing"
+)
+
+func TestDocument(t *testing.T) {
+	html := document()
+	if len(html) > 2<<20 || strings.Contains(html, "{{") || !strings.Contains(html, "default-src 'none'") || strings.Contains(html, "src=\"http") {
+		t.Fatal("expected a self-contained, offline WebView2 document under 2 MiB")
+	}
+	if file := os.Getenv("MACCOPY_UI_TEST_FILE"); file != "" {
+		if err := os.WriteFile(file, []byte(html), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
