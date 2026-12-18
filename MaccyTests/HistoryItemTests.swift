@@ -78,7 +78,9 @@ extension SharedStateTests {
     @Test("Image title becomes the recognized text")
     func imageTitleBecomesRecognizedText() async throws {
       let item = historyItem(textImage("Hello Maccy"))
-      let deadline = ContinuousClock.now + .seconds(10)
+      // The first Vision request can include a cold model load and wait
+      // behind earlier images on the serial recognition queue.
+      let deadline = ContinuousClock.now + .seconds(60)
       while item.title.isEmpty && ContinuousClock.now < deadline {
         try await Task.sleep(for: .milliseconds(100))
       }

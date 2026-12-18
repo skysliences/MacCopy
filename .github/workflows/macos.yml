@@ -55,16 +55,30 @@ jobs:
           echo "MACCOPY_VERSION=$version" >> "$GITHUB_ENV"
 
       - name: Run macOS unit tests
+        id: tests
         run: |
           set -euo pipefail
           xcodebuild -version
-          xcodebuild -quiet -project Maccy.xcodeproj -scheme Maccy -configuration Debug \
+          xcodebuild -project Maccy.xcodeproj -scheme Maccy -configuration Debug \
             -testPlan Maccy -destination 'platform=macOS,arch=arm64' \
+            -resultBundlePath "$RUNNER_TEMP/MacCopyTests.xcresult" \
             -derivedDataPath "$DERIVED_DATA_PATH" -onlyUsePackageVersionsFromResolvedFile \
             -parallel-testing-enabled NO -only-testing:MaccyTests \
             CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- CODE_SIGN_ENTITLEMENTS= DEVELOPMENT_TEAM= \
             ENABLE_HARDENED_RUNTIME=NO MACCY_BUNDLE_ID=io.github.skysliences.MacCopy.citests \
-            'SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG MACCOPY_LOCAL' test
+            'SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG MACCOPY_LOCAL' test \
+            > "$RUNNER_TEMP/tests.log" 2>&1 || {
+              grep -iE 'error:|recorded an issue|expectation failed|unable to perform the request' "$RUNNER_TEMP/tests.log" | cut -c1-500 || true
+              tail -n 25 "$RUNNER_TEMP/tests.log" | cut -c1-500
+              exit 1
+            }
+
+      - name: Report macOS test results
+        if: always() && steps.tests.outcome != 'skipped'
+        run: |
+          if [[ -d "$RUNNER_TEMP/MacCopyTests.xcresult" ]]; then
+            xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/MacCopyTests.xcresult"
+          fi
 
       - name: Build and verify Universal ZIP and DMG
         id: package
