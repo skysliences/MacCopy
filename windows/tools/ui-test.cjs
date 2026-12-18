@@ -16,7 +16,7 @@ execFileSync('go',['test','-count=1','-run','^TestDocument$','.'],{
 async function main(){
   const browser = await chromium.launch({executablePath:process.env.CHROME_PATH || undefined});
   try {
-    const page = await browser.newPage({viewport:{width:500,height:424},deviceScaleFactor:2,colorScheme:'dark',locale:'zh-CN'});
+    const page = await browser.newPage({viewport:{width:500,height:506},deviceScaleFactor:2,colorScheme:'dark',locale:'zh-CN'});
     const errors=[];
     page.setDefaultTimeout(4000);
     page.on('pageerror',e=>{errors.push(e.message);console.error(e);});
@@ -26,7 +26,7 @@ async function main(){
       const settings={theme:'system',setup:false,consent:false,paused:false,directory:'C:\\Users\\Demo\\AppData\\Local\\MacCopy',
         text:true,rich:true,files:true,images:true,ocr:true,autoPaste:false,plain:false,shortcut:'Ctrl+Shift+C',sort:'last',
         mode:'exact',patterns:'',apps:'',daily:5000,launchAtLogin:false,showFloatingIcon:true,floatingIconSize:48,
-        floatingIconTransparency:30};
+        floatingIconTransparency:30,autoCheckUpdates:true};
       const sample=['MacCopy · Design notes','周末旅行计划 · 订好周六的车票','https://developer.apple.com/swift/','#4254DE','核对新版图标的字体和配色','上午 10:30 在图书馆见','https://github.com/skysliences/MacCopy'];
       const times=['10:05','09:55','09:39','08:47','08:43','16:26','15:31'];
       let entries=sample.map((snippet,i)=>{
@@ -47,6 +47,7 @@ async function main(){
           switch(r.op){
             case 'ready':event('init',{settings,root:settings.directory});event('open','');return;
             case 'apply': Object.assign(settings,r.settings);event('settings',settings);break;
+            case 'checkUpdates':event('checkingUpdates',true);return;
             case 'pause':settings.paused=!settings.paused;event('settings',settings);break;
             case 'list':value={page:{items:entries.filter(x=>x.snippet.includes(r.query.text)).sort((a,b)=>Number(!!b.pin)-Number(!!a.pin)),more:!r.query.text && r.query.weeks===1}};break;
             case 'detail':value={text:x.snippet,ocr:'',image:''};break;
@@ -69,9 +70,17 @@ async function main(){
     const click = text => page.getByText(text,{exact:true}).first().click();
     await page.waitForSelector('#consent');
     assert.equal(await page.isChecked('#consent'),false);
+    const autoUpdate = page.getByRole('checkbox',{name:'自动检查更新',exact:true});
+    assert.equal(await autoUpdate.isChecked(),true);
+    assert(await page.locator('#screen').evaluate(el=>el.scrollHeight<=el.clientHeight+1));
     await screenshot('welcome');
+    await autoUpdate.uncheck();
+    await click('隐私政策　离线阅读');
+    assert.match(await page.locator('dialog').textContent(),/GitHub 会收到你的 IP 地址.*不会发送剪贴板内容、当前版本、设备型号、设备标识或设置/);
+    await click('知道了');
     await page.check('#consent');
     await click('继续');
+    assert.equal(await page.evaluate(()=>window.sent.find(x=>x.op==='apply').settings.autoCheckUpdates),false);
     await page.setViewportSize({width:450,height:580});
     await page.emulateMedia({colorScheme:'light'});
     await page.mouse.move(2,2);
@@ -122,6 +131,16 @@ async function main(){
     const startup = page.getByRole('checkbox',{name:'开机启动',exact:true});
     const applied = () => page.evaluate(()=>window.sent.filter(x=>x.op==='apply').map(x=>x.settings.launchAtLogin));
     assert.equal(await startup.isChecked(),false);
+    assert.equal(await autoUpdate.isChecked(),false);
+    await click('立即检查');
+    assert(await page.locator('#check-updates').isDisabled());
+    assert.deepEqual(await page.evaluate(()=>window.sent.filter(x=>x.op==='checkUpdates')),[{op:'checkUpdates'}]);
+    await click('隐私');
+    await click('通用');
+    assert(await page.locator('#check-updates').isDisabled());
+    await page.evaluate(()=>window.receive({event:'checkingUpdates',value:false}));
+    assert(await page.locator('#check-updates').isEnabled());
+    await autoUpdate.check();
     await startup.check();
     await page.locator('.actions').getByText('取消',{exact:true}).click();
     assert.deepEqual(await applied(),[false]);
@@ -129,17 +148,24 @@ async function main(){
     await page.waitForSelector('#status.paused');
     await page.click('#settings');
     assert.equal(await startup.isChecked(),false);
+    assert.equal(await autoUpdate.isChecked(),false);
+    await autoUpdate.check();
     await startup.check();
     await click('保存');
     await page.click('#settings');
     assert.equal(await startup.isChecked(),true);
+    assert.equal(await autoUpdate.isChecked(),true);
+    assert.equal(await page.locator('#page .row small').textContent(),'v'+fs.readFileSync('VERSION','utf8').trim());
     await page.mouse.move(2,2);
     await screenshot('general');
+    assert(await page.locator('#page').evaluate(el=>el.scrollHeight<=el.clientHeight+1 && el.scrollWidth<=el.clientWidth+1));
     await startup.uncheck();
+    await autoUpdate.uncheck();
     await click('保存');
     await page.click('#settings');
     assert.equal(await startup.isChecked(),false);
     assert.deepEqual(await applied(),[false,true,false]);
+    assert.equal(await autoUpdate.isChecked(),false);
     const floating = page.getByRole('checkbox',{name:'显示悬浮图标',exact:true});
     const size = page.getByRole('slider',{name:'图标大小',exact:true});
     const transparency = page.getByRole('slider',{name:'图标透明度',exact:true});

@@ -24,3 +24,14 @@
 "PasteDetail" = "Press ⌘V to paste. To paste automatically, allow MacCopy in System Settings under Privacy & Security → Accessibility.";
 "KeepCopy" = "Paste manually";
 "SystemSettings" = "Open System Settings";
+"AutomaticUpdates" = "Automatically check for updates";
+"UpdateDetail" = "Check GitHub for a new version once a day. No clipboard data is sent.";
+"CheckNow" = "Check Now";
+"CheckingUpdates" = "Checking…";
+"UpdateAvailable" = "MacCopy %@ is available";
+"UpdateDownload" = "You’re using version %@. Open GitHub to read the release notes and download the update.";
+"ViewUpdate" = "View Update";
+"RemindLater" = "Remind Me Later";
+"UpToDate" = "MacCopy %@ is up to date.";
+"UpdateFailed" = "Couldn’t check for updates";
+"UpdateRetry" = "Check your connection to GitHub and try again later.";

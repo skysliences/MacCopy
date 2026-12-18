@@ -142,7 +142,7 @@ func (a *application) floatingProc(h, msg, w, l uintptr) uintptr {
 	case 0x202: // WM_LBUTTONUP
 		a.finishIconDrag()
 	case 0x205: // WM_RBUTTONUP
-		if !a.dialog && !f.pressed {
+		if !a.dialog && !a.inMenu && !f.pressed {
 			a.open("appearance")
 		}
 	case 0x2e0: // WM_DPICHANGED

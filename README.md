@@ -4,7 +4,7 @@
 
 [简体中文](README.zh-CN.md) · [Download for macOS and Windows](https://github.com/skysliences/MacCopy/releases/latest) · [Windows local edition](windows/README.md) · [Support](https://skysliences.github.io/MacCopy/#en) · [Privacy](https://skysliences.github.io/MacCopy/privacy-en.html)
 
-A native macOS clipboard history with a searchable timeline. Press **⇧⌘C** to open the menu, type to search, and press **Return** to copy. MacCopy is an independent fork of [Maccy](https://github.com/p0deje/Maccy).
+MacCopy keeps a searchable timeline of your clipboard history on macOS and Windows. Press **⇧⌘C** on Mac or **Ctrl+Shift+C** on Windows, type to search, then press **Enter** to copy. MacCopy is an independent fork of [Maccy](https://github.com/p0deje/Maccy).
 
 <p align="center"><img src="docs/timeline.png" width="450" alt="MacCopy timeline with sample entries, date headings and shortcuts"> <img src="docs/compact.png" width="318" alt="Compact dark appearance"></p>
 
@@ -12,12 +12,21 @@ A native macOS clipboard history with a searchable timeline. Press **⇧⌘C** t
 
 - Browse seven local calendar days at a time. Older dates remain available. The default daily cap is 5,000 unpinned entries.
 - Search across all locally available dates, including earlier pages, full text, aliases and recognized image text. SQLite FTS5 accelerates substring search. Short queries, regular expressions and fuzzy searches can scan the index.
-- Pin an item with **⌥P**, preview with **⌃Space**, or remove it with **⌥Delete**. **⌘,** opens Settings. Automatic paste requires Accessibility permission.
-- Enable private iCloud sync from **Settings → Privacy**. Changes to sync require saving, quitting and reopening MacCopy. Sync includes existing history and deletions. File references may be unusable on another Mac.
+- On Mac, pin an item with **⌥P**, preview with **⌃Space**, or remove it with **⌥Delete**. **⌘,** opens Settings. Automatic paste requires Accessibility permission. See the [Windows shortcuts](windows/README.md#操作) for PC controls.
 
 ## Privacy
 
-Recording and sync start off. Choose them separately. Use the recording indicator to pause or resume, and configure exclusions before copying sensitive material. Passwords without confidentiality markers can be saved. The local search index contains plaintext and stays on this Mac. Hold **Shift** to reveal **Clear All**, including pins. To propagate deletion, keep sync on until other devices receive the changes.
+Recording starts off. Use the recording indicator to pause or resume, and configure exclusions before copying sensitive material. Passwords without confidentiality markers can be saved. The local search index contains plaintext. Hold **Shift** to reveal **Clear All**, including pins.
+
+The Windows and macOS editions distributed on GitHub keep history on your device. In macOS builds that support private iCloud sync, you can turn it on separately in **Settings → Privacy**. Save, quit and reopen MacCopy to apply changes. Sync includes existing history and deletions. Keep sync on until other devices receive deletions. File references may be unusable on another Mac.
+
+## Check for updates
+
+Automatic update checks are available starting with **v1.0.2**. The [v1.0.1 downloads](https://github.com/skysliences/MacCopy/releases/tag/v1.0.1) predate this feature. If your copy has no update controls, visit [GitHub Releases](https://github.com/skysliences/MacCopy/releases/latest) manually.
+
+After initial setup, the Windows and macOS local editions distributed on GitHub check the [GitHub Releases API](https://api.github.com/repos/skysliences/MacCopy/releases/latest) once a day by default. Use **Settings → General** to turn off automatic checks or check manually. MacCopy only prompts for a newer stable release tagged `vX.Y.Z`. The prompt shows the version number. Choose Later or open that version’s GitHub release page to download it yourself. Automatic checks fail silently. MacCopy never downloads or installs updates in the background. The Mac App Store edition uses the App Store for updates and does not query GitHub.
+
+MacCopy compares versions on your device. GitHub receives the request and your IP address. The check sends no clipboard content, installed MacCopy version, device identifier or settings. See [update check privacy](https://skysliences.github.io/MacCopy/privacy-en.html#updates).
 
 ## Build
 

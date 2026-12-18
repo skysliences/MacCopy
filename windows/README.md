@@ -4,7 +4,7 @@ Windows 10 / 11 剪贴板管理器。界面沿用 MacCopy 的日期时间线、�
 
 ## 开始使用
 
-1. 在 [v1.0.1 下载页](https://github.com/skysliences/MacCopy/releases/tag/v1.0.1) 选择对应的压缩包。Intel 或 AMD 的 64 位电脑选择 `MacCopy-Windows-x64.zip`，Windows on ARM 设备选择 `MacCopy-Windows-ARM64.zip`。解压到本机，双击 `MacCopy.exe`。无需管理员权限。此构建未签名。
+1. 在 [GitHub 最新发布页](https://github.com/skysliences/MacCopy/releases/latest)选择对应的压缩包。Intel 或 AMD 的 64 位电脑选择 `MacCopy-Windows-x64.zip`，Windows on ARM 设备选择 `MacCopy-Windows-ARM64.zip`。解压到本机，双击 `MacCopy.exe`。无需管理员权限。此构建未签名。
 2. 界面需要 Microsoft Edge WebView2 运行时。若启动时提示缺少组件，可使用[微软提供的 Evergreen 安装程序](https://developer.microsoft.com/microsoft-edge/webview2/#download)。
 3. 首次运行时，选择本地目录，按需开启「记录剪贴板历史」。默认关闭，只记录授权后的新复制。关闭历史窗口后程序驻留托盘，右键托盘图标可暂停、忽略下一次复制、打开设置或退出。
 4. 复制一段示例文字，按 **Ctrl+Shift+C** 打开历史。输入关键词搜索，用上下键选择，按 Enter 重新复制。若快捷键冲突，点击托盘图标，在「设置 → 通用」中更换。
@@ -24,6 +24,14 @@ Windows 10 / 11 剪贴板管理器。界面沿用 MacCopy 的日期时间线、�
 在「设置 → 通用」打开「开机启动」并保存。此选项默认关闭，仅对当前 Windows 用户生效。下次登录后，MacCopy 会驻留系统托盘，按 **Ctrl+Shift+C** 可打开历史。记录授权、暂停状态和本地目录保持不变。首次设置未完成或存储目录不可用时，会显示设置页。
 
 在同一处关闭并保存即可取消开机启动。程序使用[当前用户的 Windows 登录启动项](https://learn.microsoft.com/zh-cn/windows/win32/setupapi/run-and-runonce-registry-keys)，不需要管理员权限。若在 Windows 的「启动应用」中禁用了 MacCopy，请在那里重新启用。移动便携版前请先关闭此选项，在新位置启动后重新开启。原位置替换新版可执行文件不需要重新设置。
+
+## 检查更新
+
+完成首次设置后，MacCopy 默认每天向 GitHub 检查一次更新。可以在「设置 → 通用」中关闭自动检查并保存，也可以随时手动检查。自动检查失败时不会弹窗。若你仍在使用 v1.0.1，请直接访问[最新发布页](https://github.com/skysliences/MacCopy/releases/latest)，该版没有内置检查功能。
+
+发现比当前版本更新的 `vX.Y.Z` 正式版时，提示会显示版本号。可以选择稍后处理，或打开该版本的 GitHub 发布页，下载与你的电脑架构相符的 ZIP。更新前从托盘退出 MacCopy，再将新版解压到原程序目录。MacCopy 不会在后台下载或安装更新。
+
+自动和手动检查都从 [GitHub API](https://api.github.com/repos/skysliences/MacCopy/releases/latest) 读取最新发布信息，在本机比较版本。GitHub 会收到请求和你的 IP 地址。请求不含剪贴板内容、本机安装的 MacCopy 版本号、设备标识或设置。详见[隐私政策](https://skysliences.github.io/MacCopy/privacy.html#updates)。
 
 ## 本地文件
 
@@ -80,6 +88,6 @@ go run ./tools/package
 | 向 `main` 推送 Windows 代码、应用图标、许可证或本工作流的修改 | `windows/VERSION` | 生成测试包 |
 | 在 Actions 中选择 **Package Windows → Run workflow** | 可填写 `X.Y.Z`，留空使用 `windows/VERSION` | 仅生成测试包 |
 
-正式发布时，macOS 和 Windows 共用一个 `vX.Y.Z` 标签，例如 `v1.0.1`。[发布工作流](https://github.com/skysliences/MacCopy/actions/workflows/release.yml) 并行测试和构建两个平台。两边都通过校验后，同一个 [GitHub Release](https://github.com/skysliences/MacCopy/releases) 会提供两个 Windows ZIP、macOS 通用版 DMG 和 ZIP，以及一份覆盖四个文件的 `SHA256SUMS.txt`。详见[双平台发布说明](https://github.com/skysliences/MacCopy/blob/main/docs/release.md#双平台发布)。
+正式发布时，macOS 和 Windows 共用一个 `vX.Y.Z` 标签，例如 `v1.0.2`。[发布工作流](https://github.com/skysliences/MacCopy/actions/workflows/release.yml) 并行测试和构建两个平台。两边都通过校验后，同一个 [GitHub Release](https://github.com/skysliences/MacCopy/releases) 会提供两个 Windows ZIP、macOS 通用版 DMG 和 ZIP，以及一份覆盖四个文件的 `SHA256SUMS.txt`。详见[双平台发布说明](https://github.com/skysliences/MacCopy/blob/main/docs/release.md#双平台发布)。
 
 版本号由三段 0 至 65535 的整数构成，不带前导零。程序「关于」页面显示 `X.Y.Z`，EXE 的文件版本和产品版本为 `X.Y.Z.0`。指定版本只影响当次构建。要调整本地和主分支的默认版本，修改 `windows/VERSION`。

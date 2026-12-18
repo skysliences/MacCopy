@@ -261,6 +261,11 @@ func (a *application) register(shortcut string) error {
 }
 
 func (a *application) windowProc(h, msg, w, l uintptr) uintptr {
+	// The native update dialog pumps window messages. Leave the current
+	// settings draft and active panel alone while still handling new copies.
+	if a.updates.prompting && (msg == wmShow || msg == wmTray || msg == 0x312) {
+		return 0
+	}
 	switch msg {
 	case wmTask:
 		a.drain()
@@ -290,6 +295,8 @@ func (a *application) windowProc(h, msg, w, l uintptr) uintptr {
 			a.tickHover()
 		case dragTimer:
 			a.tickIconDrag()
+		case updateTimer:
+			a.checkUpdates(false)
 		default:
 			a.timer(w)
 		}
@@ -414,7 +421,7 @@ func (a *application) layout(reset bool) {
 		width = 318
 	}
 	if !a.cfg.Setup {
-		width, height = 500, 424
+		width, height = 500, 506
 	} else if a.dialog {
 		width = 510
 	} else if a.preview {

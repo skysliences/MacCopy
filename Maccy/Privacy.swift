@@ -99,6 +99,7 @@ struct PrivacyWelcome: View {
   @State private var capture = false
   #if MACCOPY_LOCAL
   private let sync = false
+  @Default(.automaticUpdateChecks) private var automaticUpdateChecks
   #else
   @State private var sync = false
   #endif
@@ -121,6 +122,9 @@ struct PrivacyWelcome: View {
         Divider()
         #if MACCOPY_LOCAL
         LocalStorageNotice()
+        Divider()
+        AccessChoice(symbol: "arrow.down.circle", title: "AutomaticUpdates", detail: "UpdateDetail",
+                     isOn: $automaticUpdateChecks)
         #else
         AccessChoice(symbol: "icloud", title: "Sync", detail: "SyncDetail", isOn: $sync)
         #endif

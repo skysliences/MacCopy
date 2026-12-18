@@ -16,6 +16,12 @@ func TestShellTypes(t *testing.T) {
 		unsafe.Sizeof(trayIdentifier{}) != 40 || unsafe.Sizeof(iconDIBHeader{}) != 40 {
 		t.Fatal("unexpected Win32 ABI")
 	}
+	var dialog updateDialog
+	if unsafe.Sizeof(dialog) != 160 || unsafe.Sizeof(updateButton{}) != 12 ||
+		unsafe.Offsetof(dialog.title) != 28 || unsafe.Offsetof(dialog.buttons) != 64 ||
+		unsafe.Offsetof(dialog.callback) != 140 {
+		t.Fatal("unexpected packed task dialog ABI")
+	}
 }
 
 // No window, listener, live clipboard or real settings are used by these tests.

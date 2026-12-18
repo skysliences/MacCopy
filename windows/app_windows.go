@@ -25,6 +25,7 @@ type application struct {
 	web                                           *edge.Chromium
 	floating                                      floatingIcon
 	hover                                         hoverState
+	updates                                       updateState
 	startInTray                                   bool
 	ready, visible, dialog, preview, inMenu, skip bool
 	warning                                       string
@@ -145,8 +146,9 @@ func (a *application) warn(s string) {
 }
 
 func (a *application) apply(s settings) (err error) {
-	// The icon can be dragged while a settings draft is open.
+	// Native state can change while a settings draft is open.
 	s.IconPosition = a.cfg.IconPosition
+	s.LastUpdateCheck = a.cfg.LastUpdateCheck
 	s.Directory = filepath.Clean(strings.TrimSpace(s.Directory))
 	if err := s.validate(); err != nil {
 		return err
@@ -226,6 +228,9 @@ func (a *application) apply(s settings) (err error) {
 		a.layout(!old.Setup)
 	}
 	a.emit("settings", s)
+	if !old.Setup || old.AutoCheckUpdates != s.AutoCheckUpdates {
+		a.configureUpdates()
+	}
 	return nil
 }
 

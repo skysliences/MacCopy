@@ -27,6 +27,10 @@ nonisolated extension Defaults.Keys {
 #endif
 
   static let privacySetupComplete = Key<Bool>("privacySetupComplete", default: false, suite: preferencesSuite)
+  #if MACCOPY_LOCAL
+  static let automaticUpdateChecks = Key<Bool>("automaticUpdateChecks", default: true, suite: preferencesSuite)
+  static let lastUpdateCheck = Key<Date>("lastUpdateCheck", default: .distantPast, suite: preferencesSuite)
+  #endif
   static let captureConsent = Key<Bool>("captureConsent", default: false, suite: preferencesSuite)
   static let cloudSyncConsent = Key<Bool>("cloudSyncConsent", default: false, suite: preferencesSuite)
   static let clearOnQuit = Key<Bool>("clearOnQuit", default: false, suite: preferencesSuite)

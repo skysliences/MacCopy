@@ -6,11 +6,11 @@ macOS 和 Windows 共用一个 `vX.Y.Z` 标签。[v1.0.1](https://github.com/sky
 
 发布前可在 Actions 中选择 [Release MacCopy](https://github.com/skysliences/MacCopy/actions/workflows/release.yml) → **Run workflow**，选择 `main`，填写必填的 `X.Y.Z` 版本号（不带 `v`）。手动运行会同时验证两个平台，不会创建 GitHub Release。
 
-正式发布时，确认当前提交和目标仓库后，推送一个新标签。例如，下一个版本若为 1.0.2，可执行以下命令。
+正式发布时，确认当前提交和目标仓库后，推送一个新标签。例如，下一个版本若为 1.0.3，可执行以下命令。
 
 ```sh
-git tag v1.0.2
-git push https://github.com/skysliences/MacCopy.git refs/tags/v1.0.2
+git tag v1.0.3
+git push https://github.com/skysliences/MacCopy.git refs/tags/v1.0.3
 ```
 
 [发布工作流](https://github.com/skysliences/MacCopy/actions/workflows/release.yml) 使用标签中的 `X.Y.Z`，在同一个提交上并行测试和构建两个平台。只有两边都成功并通过校验后，工作流才会创建一个 [GitHub Release](https://github.com/skysliences/MacCopy/releases)，附上以下五个文件。
@@ -25,6 +25,16 @@ git push https://github.com/skysliences/MacCopy.git refs/tags/v1.0.2
 
 向 `main` 推送相关改动或手动运行 [Package macOS](https://github.com/skysliences/MacCopy/actions/workflows/macos.yml) 和 [Package Windows](https://github.com/skysliences/MacCopy/actions/workflows/windows.yml) 时，只生成对应平台的测试包。Windows 的构建和使用方法见 [Windows 本地版说明](../windows/README.md)。
 
+## 验证更新提示
+
+Windows 版和 GitHub 发行的 macOS 本地版在完成首次设置后，默认每天请求一次 [GitHub 最新正式版接口](https://api.github.com/repos/skysliences/MacCopy/releases/latest)。版本比较在本机完成。GitHub 会收到请求和 IP 地址，检查不会发送剪贴板内容、当前安装版本、设备标识或应用设置。Mac App Store 版不向 GitHub 检查更新。
+
+发布前请用包含更新检查功能的测试构建验证以下行为。已发布的 v1.0.1 没有此功能，不能用它验证升级提示。
+
+1. 核对两个平台的版本与目标标签一致。仅当接口返回的正式版标签符合 `vX.Y.Z` 且版本高于当前安装版本时，才提示有新版。相同版本、旧版、草稿和预发布版均不应触发提示。
+2. 验证提示显示正确的版本号。选择稍后处理应关闭提示，选择查看版本应打开该标签对应的 GitHub Release 页面，供用户手动下载。应用不在后台下载或安装更新。
+3. 在「设置 → 通用」关闭自动检查，重新启动后确认仍可手动检查。断网时自动检查失败不弹窗，不影响本地记录和搜索。
+
 ## macOS 本地版自动打包
 
 [Package macOS](https://github.com/skysliences/MacCopy/actions/workflows/macos.yml) 使用 Xcode 运行 `MaccyTests`，编译同时包含 arm64 和 x86_64 的 Release 版 `MacCopy.app`，检查应用资源、签名和沙盒权限，再生成 DMG、ZIP 和 `SHA256SUMS.txt`。两种格式包含相同的应用，适用于 macOS 14 及以上版本。
@@ -36,7 +46,7 @@ git push https://github.com/skysliences/MacCopy.git refs/tags/v1.0.2
 | `main` 收到 macOS 应用、工程、单元测试、打包脚本或工作流改动 | 工程中的 `MARKETING_VERSION` | 构建产物保留 30 天 |
 | 在 Actions 选择 **Package macOS → Run workflow** | 可填写 `X.Y.Z`，留空使用工程版本 | 只生成测试包，保留 30 天 |
 
-本地运行 `scripts/package-macos.sh`，输出到 `build/macos/`。可以在命令后指定版本号，例如 `scripts/package-macos.sh 1.0.1`。指定版本不修改工程文件。CI 使用工作流运行编号作为构建号。
+本地运行 `scripts/package-macos.sh`，输出到 `build/macos/`。可以在命令后指定版本号，例如 `scripts/package-macos.sh 1.0.2`。指定版本不修改工程文件。CI 使用工作流运行编号作为构建号。
 
 macOS 本地版使用临时签名和独立标识 `io.github.skysliences.MacCopy.local`，仅在本机保存历史，不启用 iCloud 或推送。应用未经 Apple 公证，macOS 可能阻止打开。自动打包和发布流程不读取 Apple 证书，也不提交 App Store。需要 iCloud 和商店分发时，使用下方的 Apple 签名归档流程。
 

@@ -83,6 +83,7 @@ window.receive = ({event, value, seq, error}) => {
       $('preview').replaceChildren();
       shiftLabel(false);
       break;
+    case 'checkingUpdates': updateCheckButton(value); break;
     case 'refresh': if (visible && !screen) refresh(); break;
     case 'error': notify(value); break;
   }

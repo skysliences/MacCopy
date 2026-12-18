@@ -18,6 +18,8 @@ type settings struct {
 	FloatingIconTransparency int          `json:"floatingIconTransparency"`
 	IconPosition             iconPosition `json:"iconPosition"`
 	LaunchAtLogin            bool         `json:"launchAtLogin"`
+	AutoCheckUpdates         bool         `json:"autoCheckUpdates"`
+	LastUpdateCheck          int64        `json:"lastUpdateCheck"`
 	Setup                    bool         `json:"setup"`
 	Consent                  bool         `json:"consent"`
 	Paused                   bool         `json:"paused"`
@@ -46,7 +48,7 @@ type settings struct {
 
 func defaults(root string) settings {
 	return settings{Text: true, Rich: true, Images: true, Files: true, OCR: true, Daily: 5000,
-		ShowFloatingIcon: true, FloatingIconSize: 48, FloatingIconTransparency: 30,
+		AutoCheckUpdates: true, ShowFloatingIcon: true, FloatingIconSize: 48, FloatingIconTransparency: 30,
 		Shortcut: "Ctrl+Shift+C", Mode: "exact", Sort: "last", Theme: "system", Directory: root}
 }
 

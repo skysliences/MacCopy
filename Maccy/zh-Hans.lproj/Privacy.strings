@@ -24,3 +24,14 @@
 "PasteDetail" = "可按 ⌘V 手动粘贴。如需自动粘贴，请在系统设置的“隐私与安全性 → 辅助功能”中允许 MacCopy。";
 "KeepCopy" = "手动粘贴";
 "SystemSettings" = "打开系统设置";
+"AutomaticUpdates" = "自动检查更新";
+"UpdateDetail" = "每天向 GitHub 查询一次最新版本，不发送剪贴板内容。";
+"CheckNow" = "立即检查";
+"CheckingUpdates" = "正在检查…";
+"UpdateAvailable" = "发现新版本 MacCopy %@";
+"UpdateDownload" = "当前版本为 %@。可以前往 GitHub 查看更新说明并下载新版。";
+"ViewUpdate" = "查看更新";
+"RemindLater" = "稍后提醒";
+"UpToDate" = "MacCopy %@ 已是最新版本。";
+"UpdateFailed" = "无法检查更新";
+"UpdateRetry" = "请检查网络能否访问 GitHub，稍后再试。";

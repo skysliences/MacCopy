@@ -21,6 +21,24 @@ struct GeneralSettingsPane: View {
         LaunchAtLogin.Toggle {
           Text("LaunchAtLogin", tableName: "GeneralSettings")
         }
+        #if MACCOPY_LOCAL
+        HStack {
+          Defaults.Toggle(key: .automaticUpdateChecks) {
+            Text("AutomaticUpdates", tableName: "Privacy")
+          }
+          Spacer()
+          Button {
+            Task { await UpdateChecker.shared.check(manual: true) }
+          } label: {
+            Text(UpdateChecker.shared.isChecking ? "CheckingUpdates" : "CheckNow", tableName: "Privacy")
+          }
+          .disabled(UpdateChecker.shared.isChecking)
+        }
+        Text("UpdateDetail", tableName: "Privacy")
+          .font(.callout)
+          .foregroundStyle(.secondary)
+          .fixedSize(horizontal: false, vertical: true)
+        #endif
       }
 
       Settings.Section(label: { Text("Open", tableName: "GeneralSettings") }) {

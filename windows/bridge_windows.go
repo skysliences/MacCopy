@@ -68,6 +68,10 @@ func (a *application) handle(msg string) {
 		} else {
 			a.open("")
 		}
+		a.configureUpdates()
+		return
+	case "checkUpdates":
+		a.checkUpdates(true)
 		return
 	case "quit":
 		a.quit()

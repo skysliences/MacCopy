@@ -9,6 +9,7 @@ function privacy() {
   const p = make('div');
   p.append(make('p','','只有在你授权后，MacCopy 才会记录新复制的内容。历史、搜索索引、来源程序、时间和次数保存在本机的 SQLite 数据库中。文件只保存路径。'),
     make('p','','应用不上传历史。Windows 系统剪贴板、云盘文件夹和其他软件的同步由各自设置控制。请把数据库放在仅你能访问、未开启同步的目录中。'),
+    make('p','','自动检查更新默认开启。完成首次设置后，MacCopy 每天向 GitHub 查询公开版本信息，在本机比较版本。GitHub 会收到你的 IP 地址。检查时不会发送剪贴板内容、当前版本、设备型号、设备标识或设置。可在“通用”中关闭自动检查或手动检查。点击“查看更新”后才会打开发布页。'),
     make('p','','没有保密标记的密码也可能被记录。复制前可暂停记录，或在设置中忽略指定程序和内容。按住 Shift 点击“全部清除”可删除当前库的所有记录，不会清空系统剪贴板。'));
   promptBox('隐私说明',p,'知道了');
 }
@@ -60,12 +61,24 @@ function welcome() {
   },'linkButton'));
   folder.append(heading,path,make('p','','历史记录和搜索索引都保存在这个文件夹中。'));
   drive.append(driveTile,folder);
-  card.append(record,drive);
+  const updates = make('label','option');
+  const updateTile = make('span','tile');
+  updateTile.append(icon('update'));
+  const detail = make('div');
+  const updateHeading = make('div','bar');
+  const autoCheck = make('input');
+  autoCheck.type = 'checkbox';
+  autoCheck.checked = cfg.autoCheckUpdates;
+  autoCheck.setAttribute('aria-label','自动检查更新');
+  updateHeading.append(make('b','','自动检查更新'),make('span','spacer'),autoCheck);
+  detail.append(updateHeading,make('p','','每天仅向 GitHub 查询版本信息，不会自动下载或安装。'));
+  updates.append(updateTile,detail);
+  card.append(record,drive,updates);
   const bottom = make('div','bar');
   const next = button('继续',async () => {
     next.disabled = true;
     try {
-      await call('apply',{settings:{...cfg,setup:true,consent:consent.checked,directory}});
+      await call('apply',{settings:{...cfg,setup:true,consent:consent.checked,directory,autoCheckUpdates:autoCheck.checked}});
       showHistory(true);
     } finally { next.disabled = false; }
   },'primary');
@@ -73,6 +86,16 @@ function welcome() {
   box.append(logo('选择要保存的内容和存储位置'),card,
     make('p','note','没有保密标记的密码和敏感文字也可能被保存。复制前可暂停记录，或在设置中忽略指定应用。你可以随时在“隐私”中更改授权。'),bottom);
   $('screen').replaceChildren(box);
+}
+
+let checkingUpdates = false;
+function updateCheckButton(busy) {
+  checkingUpdates = busy;
+  const check = $('check-updates');
+  if (check) {
+    check.disabled = busy;
+    check.textContent = busy ? '正在检查…' : '立即检查';
+  }
 }
 
 function preferences(initial) {
@@ -171,15 +194,30 @@ function preferences(initial) {
     page.dataset.tab = name;
     for (const b of nav.children) b.classList.toggle('on',b.dataset.tab===name);
     if (name==='general') {
-      group('登录选项');
+      group('启动和更新');
       toggle('launchAtLogin','开机启动');
-      note('登录 Windows 后在系统托盘运行。如果已暂停记录，登录后仍会保持暂停。');
+      const row = make('div','row');
+      const label = make('label','spacer','自动检查更新');
+      const check = button('立即检查',() => {
+        updateCheckButton(true);
+        post('checkUpdates');
+      },'linkButton');
+      check.id = 'check-updates';
+      const autoCheck = make('input');
+      autoCheck.id = label.htmlFor = 'auto-check-updates';
+      autoCheck.type = 'checkbox';
+      autoCheck.checked = draft.autoCheckUpdates;
+      autoCheck.onchange = () => draft.autoCheckUpdates = autoCheck.checked;
+      row.append(label,make('small','sub','v{{VERSION}}'),check,autoCheck);
+      card.append(row);
+      updateCheckButton(checkingUpdates);
+      note('登录后在托盘运行，保留暂停状态。每天仅向 GitHub 查询版本信息。');
       group('键盘和粘贴');
       const keys = ['Ctrl+Shift+C','Ctrl+Alt+V','Ctrl+Shift+V','Alt+V'];
       select('shortcut','打开历史',Object.fromEntries(keys.map(x => [x,x])));
       toggle('autoPaste','选择记录后自动粘贴');
       toggle('plain','默认移除格式');
-      note('按住 Alt 临时切换复制和粘贴，按住 Shift 移除格式。自动粘贴会返回原窗口。');
+      note('按 Alt 切换复制与粘贴，按 Shift 移除格式。自动粘贴会返回原窗口。');
       group('搜索和排序');
       select('mode','搜索模式',{exact:'精确子串',fuzzy:'模糊',regexp:'正则表达式',mixed:'混合'});
       select('sort','每日记录排序',{last:'上次复制时间',first:'首次复制时间',count:'复制次数'});
