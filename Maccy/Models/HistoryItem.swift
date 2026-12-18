@@ -112,14 +112,16 @@ class HistoryItem {
 
   @MainActor
   func generateTitle() -> String {
+    generateTitle(recognizing: Self.recognizeText)
+  }
+
+  @MainActor
+  func generateTitle(recognizing recognize: @escaping @Sendable (Data?, URL?) async -> String?) -> String {
     let pasteboardImageData = contentData(Self.imageTypes)
     let universalClipboardImageURL = universalClipboardImage ? fileURLs.first : nil
     guard pasteboardImageData == nil && universalClipboardImageURL == nil else {
       Task {
-        if let recognizedText = await Self.recognizeText(
-          imageData: pasteboardImageData,
-          fileURL: universalClipboardImageURL
-        ) {
+        if let recognizedText = await recognize(pasteboardImageData, universalClipboardImageURL) {
           self.title = recognizedText
           NotificationCenter.default.post(name: .historyItemEdited, object: self)
         }

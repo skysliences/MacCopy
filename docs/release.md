@@ -4,6 +4,8 @@
 
 [Package macOS](https://github.com/skysliences/MacCopy/actions/workflows/macos.yml) 使用 Xcode 运行 `MaccyTests`，编译同时包含 arm64 和 x86_64 的 Release 版 `MacCopy.app`，检查应用资源、签名和沙盒权限，再生成 DMG、ZIP 和 `SHA256SUMS.txt`。两种格式包含相同的应用，适用于 macOS 14 及以上版本。
 
+测试会独立检查图片数据传递和异步标题更新。若运行器无法执行系统 Vision 识别请求，只有真实 OCR 集成测试会标记为跳过。可在支持 Vision 的 Mac 上运行 `MaccyTests` 验证实际识别结果。
+
 | 触发方式 | 版本号 | 结果 |
 | --- | --- | --- |
 | `main` 收到 macOS 应用、工程、单元测试、打包脚本或工作流改动 | 工程中的 `MARKETING_VERSION` | 构建产物保留 30 天 |

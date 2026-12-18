@@ -1,6 +1,7 @@
 import AppKit
 import Testing
 import Defaults
+import Vision
 @testable import Maccy
 
 private final class BundleToken {}
@@ -75,12 +76,41 @@ extension SharedStateTests {
       #expect(historyItem(image).title == "")
     }
 
-    @Test("Image title becomes the recognized text")
+    @Test("Image titles use the asynchronous recognition result")
+    func imageTitleFromRecognition() async throws {
+      let data = try #require(textImage("Hello Maccy").tiffRepresentation)
+      let content = HistoryItemContent(type: NSPasteboard.PasteboardType.tiff.rawValue, value: data)
+      let item = HistoryItem()
+      Storage.shared.context.insert(item)
+      item.contents = [content]
+      item.title = item.generateTitle { imageData, fileURL in
+        #expect(imageData == data)
+        #expect(fileURL == nil)
+        return "Hello Maccy"
+      }
+      #expect(item.title.isEmpty)
+      try await expectImageTitle(item)
+    }
+
+    @Test("Vision recognizes text from an image")
     func imageTitleBecomesRecognizedText() async throws {
-      let item = historyItem(textImage("Hello Maccy"))
-      // The first Vision request can include a cold model load and wait
-      // behind earlier images on the serial recognition queue.
-      let deadline = ContinuousClock.now + .seconds(60)
+      // A hosted VM can have Vision.framework but no usable recognition model.
+      // Probe Vision directly so an application regression still fails the test.
+      let image = textImage("Hello Maccy")
+      let data = try #require(image.tiffRepresentation)
+      let request = VNRecognizeTextRequest()
+      request.recognitionLevel = .accurate
+      request.automaticallyDetectsLanguage = true
+      do {
+        try VNImageRequestHandler(data: data).perform([request])
+      } catch {
+        try Test.cancel("System Vision OCR is unavailable on this host: \(error)")
+      }
+      try await expectImageTitle(historyItem(image))
+    }
+
+    private func expectImageTitle(_ item: HistoryItem) async throws {
+      let deadline = ContinuousClock.now + .seconds(10)
       while item.title.isEmpty && ContinuousClock.now < deadline {
         try await Task.sleep(for: .milliseconds(100))
       }
