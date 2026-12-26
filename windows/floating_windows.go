@@ -7,7 +7,7 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-const floatingClass = "MacCopy.Local.FloatingIcon"
+const floatingClass = "MochiClip.Local.FloatingIcon"
 
 type floatingIcon struct {
 	hwnd                              uintptr
@@ -30,7 +30,7 @@ func (a *application) createFloatingIcon() error {
 	}
 	// WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE.
 	// Transparent pixels pass through. The painted icon remains interactive.
-	h, _, err := user.NewProc("CreateWindowExW").Call(0x08080088, uintptr(unsafe.Pointer(c.name)), uintptr(unsafe.Pointer(wide("MacCopy"))), 0x80000000, 0, 0, 1, 1, 0, 0, c.instance, 0)
+	h, _, err := user.NewProc("CreateWindowExW").Call(0x08080088, uintptr(unsafe.Pointer(c.name)), uintptr(unsafe.Pointer(wide(displayName))), 0x80000000, 0, 0, 1, 1, 0, 0, c.instance, 0)
 	if h == 0 {
 		user.NewProc("UnregisterClassW").Call(uintptr(unsafe.Pointer(c.name)), c.instance)
 		return err

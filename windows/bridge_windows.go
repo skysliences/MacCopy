@@ -10,7 +10,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"maccopy/internal/history"
+	"mochiclip/internal/history"
 )
 
 type request struct {

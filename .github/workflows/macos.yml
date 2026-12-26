@@ -10,7 +10,7 @@ on:
       - 'Maccy.xctestplan'
       - 'LICENSE'
       - 'scripts/package-macos.sh'
-      - 'scripts/MacCopy.local.entitlements'
+      - 'scripts/MochiClip.local.entitlements'
       - '.github/workflows/macos.yml'
   workflow_call:
     inputs:
@@ -66,11 +66,11 @@ jobs:
           xcodebuild -version
           xcodebuild -project Maccy.xcodeproj -scheme Maccy -configuration Debug \
             -testPlan Maccy -destination 'platform=macOS,arch=arm64' \
-            -resultBundlePath "$RUNNER_TEMP/MacCopyTests.xcresult" \
+            -resultBundlePath "$RUNNER_TEMP/MochiClipTests.xcresult" \
             -derivedDataPath "$DERIVED_DATA_PATH" -onlyUsePackageVersionsFromResolvedFile \
             -parallel-testing-enabled NO -only-testing:MaccyTests \
             CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- CODE_SIGN_ENTITLEMENTS= DEVELOPMENT_TEAM= \
-            ENABLE_HARDENED_RUNTIME=NO MACCY_BUNDLE_ID=io.github.skysliences.MacCopy.citests \
+            ENABLE_HARDENED_RUNTIME=NO MACCY_BUNDLE_ID=io.github.skysliences.MochiClip.citests \
             'SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG MACCOPY_LOCAL' test \
             > "$RUNNER_TEMP/tests.log" 2>&1 || {
               grep -iE 'error:|recorded an issue|expectation failed|unable to perform the request' "$RUNNER_TEMP/tests.log" | cut -c1-500 || true
@@ -81,8 +81,8 @@ jobs:
       - name: Report macOS test results
         if: always() && steps.tests.outcome != 'skipped'
         run: |
-          if [[ -d "$RUNNER_TEMP/MacCopyTests.xcresult" ]]; then
-            xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/MacCopyTests.xcresult"
+          if [[ -d "$RUNNER_TEMP/MochiClipTests.xcresult" ]]; then
+            xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/MochiClipTests.xcresult"
           fi
 
       - name: Build and verify Universal ZIP and DMG
@@ -93,10 +93,10 @@ jobs:
         id: upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: MacCopy-macOS-${{ steps.package.outputs.version }}-run${{ github.run_number }}.${{ github.run_attempt }}
+          name: MochiClip-macOS-${{ steps.package.outputs.version }}-run${{ github.run_number }}.${{ github.run_attempt }}
           path: |
-            build/macos/MacCopy-macOS-Universal.zip
-            build/macos/MacCopy-macOS-Universal.dmg
+            build/macos/MochiClip-macOS-Universal.zip
+            build/macos/MochiClip-macOS-Universal.dmg
             build/macos/SHA256SUMS.txt
           if-no-files-found: error
           compression-level: 0

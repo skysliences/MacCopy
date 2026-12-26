@@ -5,8 +5,8 @@ struct Select: AppIntent, CustomIntentMigratedAppIntent {
 
   static let title: LocalizedStringResource = "Select Item in Clipboard History"
   static let description = IntentDescription("""
-  Selects an item in MacCopy clipboard history.
-  Depending on MacCopy settings, it might trigger pasting of the selected item.
+  Selects an item in MochiClip clipboard history.
+  Depending on MochiClip settings, it might trigger pasting of the selected item.
   """)
 
   static var parameterSummary: some ParameterSummary {

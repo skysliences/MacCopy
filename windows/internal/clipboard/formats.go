@@ -13,7 +13,7 @@ import (
 
 	"golang.org/x/image/bmp"
 
-	"maccopy/internal/model"
+	"mochiclip/internal/model"
 )
 
 // Both GlobalSize and the dimensions in an image header are untrusted.
@@ -211,7 +211,7 @@ func dibFromPNG(data []byte) ([]byte, error) {
 }
 
 // Prepare the selected representations before opening the clipboard. Match
-// MacCopy's plain-copy mode: only strip formats when text is available.
+// MochiClip's plain-copy mode: only strip formats when text is available.
 type payload struct {
 	files, png, dib, html, rtf, text []byte
 }

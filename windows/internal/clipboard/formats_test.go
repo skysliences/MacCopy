@@ -8,7 +8,7 @@ import (
 	"slices"
 	"testing"
 
-	"maccopy/internal/model"
+	"mochiclip/internal/model"
 )
 
 func TestUnicode(t *testing.T) {

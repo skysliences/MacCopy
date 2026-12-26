@@ -12,7 +12,7 @@ import SwiftData
 @Observable
 class History: ItemsContainer { // swiftlint:disable:this type_body_length
   static let shared = History()
-  let logger = Logger(label: "MacCopy")
+  let logger = Logger(label: "MochiClip")
 
   var pasteStack: PasteStack?
 

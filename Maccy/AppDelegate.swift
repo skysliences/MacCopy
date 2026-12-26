@@ -70,7 +70,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
       panel.open(height: AppState.shared.popup.minimumHeight, at: .center)
     }
     let window = NSWindow(contentViewController: NSHostingController(rootView: welcome))
-    window.title = "MacCopy"
+    window.title = MochiClipBrand.displayName
     window.styleMask = [.titled, .fullSizeContentView]
     window.isMovableByWindowBackground = true
     window.titleVisibility = .hidden

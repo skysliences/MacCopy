@@ -2,7 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 private enum PinReorderDrag {
-  static let contentType = UTType(exportedAs: "io.github.skysliences.maccopy.pin-reorder")
+  static let contentType = UTType(exportedAs: "io.github.skysliences.mochiclip.pin-reorder")
 }
 
 struct PinsView: View {

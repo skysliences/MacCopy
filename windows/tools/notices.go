@@ -127,7 +127,7 @@ func main() {
 	}
 	slices.SortFunc(texts, func(a, b string) int { return strings.Compare(groups[a][0], groups[b][0]) })
 	var out strings.Builder
-	out.WriteString("MacCopy for Windows (x64 and ARM64)\nThird-party notices\n")
+	out.WriteString("MochiClip for Windows (x64 and ARM64)\nThird-party notices\n")
 	for _, text := range texts {
 		fmt.Fprintf(&out, "\n%s\n%s\n\n%s\n", strings.Repeat("=", 74), strings.Join(groups[text], "\n"), text)
 	}

@@ -14,17 +14,21 @@ class About {
       if credits.length > 0 { credits.append(NSAttributedString(string: "    ")) }
       credits.append(NSAttributedString(string: label, attributes: [.link: address]))
     }
-    credits.append(NSAttributedString(string: "\n\nBased on Maccy · MIT License\nMac is a trademark of Apple Inc.",
+    let attribution = NSLocalizedString("Based on Maccy · MIT License", comment: "Open-source attribution")
+    credits.append(NSAttributedString(string: "\n\n" + attribution,
                                       attributes: [.foregroundColor: NSColor.secondaryLabelColor]))
     credits.setAlignment(.center, range: NSRange(location: 0, length: credits.length))
     NSApp.activate()
-    NSApp.orderFrontStandardAboutPanel(options: [.credits: credits, .applicationIcon: MacCopyBrand.icon])
+    NSApp.orderFrontStandardAboutPanel(options: [
+      .applicationName: MochiClipBrand.displayName, .applicationIcon: MochiClipBrand.icon, .credits: credits
+    ])
   }
 }
 
-// The system icon cache may still contain artwork from a previous development
-// build with the same bundle ID. Always use this build's asset in our UI.
-enum MacCopyBrand {
+enum MochiClipBrand {
+  static let displayName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "MochiClip"
+
+  // Avoid stale artwork cached for a previous build with the same bundle ID.
   static let icon: NSImage = {
     if let url = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"),
        let image = NSImage(contentsOf: url) {

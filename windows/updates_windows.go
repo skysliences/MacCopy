@@ -8,7 +8,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"maccopy/internal/update"
+	"mochiclip/internal/update"
 )
 
 const updateTimer = 5
@@ -66,7 +66,7 @@ func (a *application) showUpdateNotice(notice updateNotice) {
 	owner := windows.HWND(a.hwnd)
 	const info = windows.MB_TOPMOST | windows.MB_ICONINFORMATION
 	if notice.url == "" {
-		windows.MessageBox(owner, wide(notice.message), wide("MacCopy · 检查更新"), info)
+		windows.MessageBox(owner, wide(notice.message), wide("麻薯剪贴板 · 检查更新"), info)
 		return
 	}
 	if !promptUpdate(a.hwnd, notice.message) {
@@ -75,7 +75,7 @@ func (a *application) showUpdateNotice(notice updateNotice) {
 	// The URL comes exclusively from update.ReleaseURL, never from WebView2
 	// or an API response's html_url/download URL.
 	if err := windows.ShellExecute(windows.Handle(owner), wide("open"), wide(notice.url), nil, nil, 1); err != nil {
-		windows.MessageBox(owner, wide("无法打开浏览器，请手动访问\n"+notice.url), wide("MacCopy · 检查更新"), info)
+		windows.MessageBox(owner, wide("无法打开浏览器，请手动访问\n"+notice.url), wide("麻薯剪贴板 · 检查更新"), info)
 	}
 }
 
@@ -119,7 +119,7 @@ var (
 )
 
 func promptUpdate(owner uintptr, message string) bool {
-	const title = "MacCopy 有新版本"
+	const title = "麻薯剪贴板有新版本"
 	const open, later = 100, 101
 	if taskDialog.Find() == nil {
 		// Packed pointers do not retain their Go objects. Pin them until the
@@ -136,7 +136,7 @@ func promptUpdate(owner uintptr, message string) bool {
 		d := updateDialog{
 			size: uint32(unsafe.Sizeof(updateDialog{})), owner: dialogAddress(owner),
 			flags: 8, // TDF_ALLOW_DIALOG_CANCELLATION
-			title: text("MacCopy"), heading: text(title), body: text(message),
+			title: text(displayName), heading: text(title), body: text(message),
 			count: 2, buttons: dialogAddress(uintptr(unsafe.Pointer(&buttons))),
 			defaultButton: later, callback: dialogAddress(updateCallback),
 		}

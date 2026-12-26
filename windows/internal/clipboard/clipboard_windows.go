@@ -11,7 +11,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"maccopy/internal/model"
+	"mochiclip/internal/model"
 )
 
 const (
@@ -40,7 +40,7 @@ var (
 	unlock      = kernel32.NewProc("GlobalUnlock")
 	moveMemory  = kernel32.NewProc("RtlMoveMemory")
 
-	selfFormat    = format("io.github.skysliences.maccopy")
+	selfFormat    = format("io.github.skysliences.mochiclip")
 	excludeFormat = format("ExcludeClipboardContentFromMonitorProcessing")
 	viewerIgnore  = format("Clipboard Viewer Ignore")
 	allowHistory  = format("CanIncludeInClipboardHistory")

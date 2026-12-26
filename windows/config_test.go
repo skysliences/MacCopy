@@ -6,6 +6,41 @@ import (
 	"testing"
 )
 
+func TestSettingsRootAfterRename(t *testing.T) {
+	base := t.TempDir()
+	current := filepath.Join(base, "MochiClip")
+	previous := filepath.Join(base, "MacCopy")
+	for _, dir := range []string{previous, current} {
+		if err := os.Mkdir(dir, 0700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got := settingsRoot(base); got != current {
+		t.Fatal("fresh install chose a legacy folder", got)
+	}
+	if err := os.WriteFile(filepath.Join(previous, "Storage.sqlite"), []byte("sample"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if got := settingsRoot(base); got != previous {
+		t.Fatal("forgot existing history", got)
+	}
+	old := defaults(previous)
+	old.Setup, old.Consent, old.Paused, old.LaunchAtLogin = true, true, true, true
+	old.Directory = filepath.Join(base, "我的历史")
+	if err := old.persist(previous); err != nil {
+		t.Fatal(err)
+	}
+	if loaded, err := loadSettings(settingsRoot(base)); err != nil || loaded != old {
+		t.Fatal("old local path and preferences must be preserved", loaded, err)
+	}
+	if err := defaults(current).persist(current); err != nil {
+		t.Fatal(err)
+	}
+	if got := settingsRoot(base); got != current {
+		t.Fatal("do not override an existing new profile", got)
+	}
+}
+
 func TestSettings(t *testing.T) {
 	root := t.TempDir()
 	s, err := loadSettings(root)

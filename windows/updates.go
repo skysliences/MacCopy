@@ -4,7 +4,7 @@ import (
 	"strings"
 	"time"
 
-	"maccopy/internal/update"
+	"mochiclip/internal/update"
 )
 
 // The Win32 message thread owns this state, including during a modal dialog's
@@ -59,5 +59,5 @@ func (u *updateState) finish(cfg settings, tag string, err error) updateNotice {
 	if err != nil {
 		return updateNotice{message: "暂时无法检查更新，请检查网络连接后重试。"}
 	}
-	return updateNotice{message: "MacCopy " + current + " 已是最新版本。"}
+	return updateNotice{message: displayName + " " + current + " 已是最新版本。"}
 }

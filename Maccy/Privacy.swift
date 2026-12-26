@@ -108,11 +108,11 @@ struct PrivacyWelcome: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 19) {
       HStack(spacing: 13) {
-        Image(nsImage: MacCopyBrand.icon)
+        Image(nsImage: MochiClipBrand.icon)
           .resizable().frame(width: 68, height: 68)
           .accessibilityHidden(true)
         VStack(alignment: .leading, spacing: 3) {
-          Text(verbatim: "MacCopy")
+          Text(verbatim: MochiClipBrand.displayName)
             .font(.system(size: 25, weight: .bold, design: .rounded))
           PrivacyCopy.welcome.foregroundStyle(.secondary)
         }

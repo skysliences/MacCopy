@@ -1,4 +1,4 @@
-// Package update checks the public MacCopy release feed. Only a validated
+// Package update checks the public MochiClip release feed. Only a validated
 // version label crosses the boundary to the UI, never a server-supplied URL.
 package update
 
@@ -74,7 +74,7 @@ func check(ctx context.Context, current string, transport http.RoundTripper) (st
 		return "", err
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
-	req.Header.Set("User-Agent", "MacCopy")
+	req.Header.Set("User-Agent", "MochiClip")
 	client := &http.Client{
 		Transport: transport,
 		CheckRedirect: func(*http.Request, []*http.Request) error {

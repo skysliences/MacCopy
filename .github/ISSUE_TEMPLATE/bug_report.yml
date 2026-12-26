@@ -18,7 +18,7 @@ body:
           required: false
   - type: input
     attributes:
-      label: MacCopy Version (see 'About' window)
+      label: MochiClip Version (see 'About' window)
       placeholder: e.g. 0.29.0
     validations:
       required: false
@@ -30,7 +30,7 @@ body:
       required: false
   - type: textarea
     attributes:
-      label: MacCopy Settings
+      label: MochiClip Settings
       description: Describe only relevant settings. Do not post preference files, clipboard contents, or credentials.
       render: Shell
     validations:

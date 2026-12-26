@@ -20,7 +20,7 @@ import (
 	"golang.org/x/image/draw"
 	"modernc.org/sqlite"
 
-	"maccopy/internal/model"
+	"mochiclip/internal/model"
 )
 
 type Store struct{ db *sql.DB }
@@ -77,6 +77,7 @@ PRAGMA application_id=0x4d435731;
 PRAGMA user_version=1;`
 
 func init() {
+	// Existing SQLite triggers depend on this function name across upgrades.
 	sqlite.MustRegisterDeterministicScalarFunction("maccopy_terms", 1,
 		func(_ *sqlite.FunctionContext, args []driver.Value) (driver.Value, error) {
 			text, ok := args[0].(string)
@@ -133,7 +134,7 @@ func (s *Store) initialize() error {
 	}
 	if appID == 0x4d435731 { // MCW1
 		if version != 1 {
-			return errors.New("历史数据库版本不兼容，请更新 MacCopy")
+			return errors.New("历史数据库版本不兼容，请更新麻薯剪贴板")
 		}
 		_, err := s.db.Exec("SELECT id FROM items JOIN documents USING(id) JOIN formats USING(id) LIMIT 0")
 		return err

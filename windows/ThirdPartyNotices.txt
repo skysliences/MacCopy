@@ -1,4 +1,4 @@
-MacCopy for Windows (x64 and ARM64)
+MochiClip for Windows (x64 and ARM64)
 Third-party notices
 
 ==========================================================================

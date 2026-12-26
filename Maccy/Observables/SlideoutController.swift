@@ -64,7 +64,7 @@ enum ResizingMode {
 
 @Observable
 class SlideoutController {
-  let logger = Logger(label: "MacCopy")
+  let logger = Logger(label: "MochiClip")
   private static let animationDuration = 0.25
 
   let onContentResize: (CGFloat) -> Void

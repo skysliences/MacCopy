@@ -11,6 +11,26 @@ import (
 	"strings"
 )
 
+const (
+	productName = "MochiClip"
+	displayName = "麻薯剪贴板"
+	legacyName  = "MacCopy"
+)
+
+// A legacy settings file can point anywhere on a local disk. Keep it in place
+// together with the selected database, including when that disk is offline.
+func settingsRoot(base string) string {
+	for _, file := range []string{"settings.json", "Storage.sqlite"} {
+		for _, name := range []string{productName, legacyName} {
+			root := filepath.Join(base, name)
+			if _, err := os.Stat(filepath.Join(root, file)); !errors.Is(err, os.ErrNotExist) {
+				return root
+			}
+		}
+	}
+	return filepath.Join(base, productName)
+}
+
 // Settings stay in LocalAppData even when the user chooses another history folder.
 type settings struct {
 	ShowFloatingIcon         bool         `json:"showFloatingIcon"`

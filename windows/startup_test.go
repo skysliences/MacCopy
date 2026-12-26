@@ -23,8 +23,8 @@ func (e *testLoginEntry) write(v string) error {
 }
 
 func TestLoginSwitch(t *testing.T) {
-	const exe = `C:\便携应用\Mac Copy\MacCopy.exe`
-	const want = `"C:\便携应用\Mac Copy\MacCopy.exe" --startup`
+	const exe = `C:\便携应用\Mochi Clip\MochiClip.exe`
+	const want = `"C:\便携应用\Mochi Clip\MochiClip.exe" --startup`
 	var entry testLoginEntry
 	if loginLaunch(nil) || loginLaunch([]string{"--startup", "other"}) || !loginLaunch([]string{"--startup"}) {
 		t.Fatal("unexpected login-mode detection")
@@ -61,8 +61,8 @@ func TestLoginSwitch(t *testing.T) {
 }
 
 func TestLoginMoveAndErrors(t *testing.T) {
-	const exe = `D:\Apps\MacCopy.exe`
-	entry := testLoginEntry{value: loginCommand(`C:\Apps\MacCopy.exe`)}
+	const exe = `D:\Apps\MochiClip.exe`
+	entry := testLoginEntry{value: loginCommand(`C:\Apps\MochiClip.exe`)}
 	previous := entry.value
 	undo, err := changeLogin(&entry, exe, true)
 	if err != nil || undo == nil || entry.value != loginCommand(exe) {

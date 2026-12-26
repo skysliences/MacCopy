@@ -1,4 +1,4 @@
-module maccopy
+module mochiclip
 
 go 1.25.0
 

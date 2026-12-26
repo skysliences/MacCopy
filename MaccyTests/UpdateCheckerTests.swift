@@ -11,7 +11,7 @@ private func metadata(_ tag: String, draft: Bool = false, prerelease: Bool = fal
 }
 
 struct GitHubUpdateTests {
-  @Test("Compare numeric components and link only to the MacCopy release")
+  @Test("Compare numeric components and link only to the MochiClip release")
   func versions() throws {
     for (installed, latest) in [("1.0.9", "1.0.10"), ("1.9.9", "1.10.0"), ("2.10.3", "10.0.0")] {
       let update = try #require(try GitHubUpdate.available(in: metadata("v" + latest), current: installed))

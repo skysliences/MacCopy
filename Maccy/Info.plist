@@ -10,6 +10,8 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>CFBundleDisplayName</key>
+	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundleName</key>
 	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundlePackageType</key>
@@ -34,11 +36,11 @@
 	<array>
 	<dict>
 		<key>UTTypeIdentifier</key>
-		<string>io.github.skysliences.maccopy.pin-reorder</string>
+		<string>io.github.skysliences.mochiclip.pin-reorder</string>
 		<key>UTTypeTagSpecification</key>
 		<dict/>
 		<key>UTTypeDescription</key>
-		<string>MacCopy Pin Reorder Type</string>
+		<string>MochiClip Pin Reorder Type</string>
 		<key>UTTypeConformsTo</key>
 		<array>
 		<string>public.data</string>

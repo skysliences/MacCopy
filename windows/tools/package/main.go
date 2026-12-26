@@ -68,10 +68,10 @@ func main() {
 		{"amd64", "x64", pe.IMAGE_FILE_MACHINE_AMD64},
 		{"arm64", "ARM64", pe.IMAGE_FILE_MACHINE_ARM64},
 	} {
-		name := "MacCopy-Windows-" + target.tag
+		name := "MochiClip-Windows-" + target.tag
 		folder := filepath.Join("dist", name)
 		check(os.MkdirAll(folder, 0755))
-		exe := filepath.Join(folder, "MacCopy.exe")
+		exe := filepath.Join(folder, "MochiClip.exe")
 		run(target.arch, "build", "-trimpath", "-buildvcs=false", "-ldflags=-s -w -H=windowsgui", "-o", exe, ".")
 		bin, err := pe.Open(exe)
 		check(err)

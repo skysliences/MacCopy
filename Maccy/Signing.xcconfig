@@ -1,4 +1,4 @@
 // Supply a team and an identifier you control in Signing.local.xcconfig.
-MACCY_BUNDLE_ID = org.example.MacCopy
+MACCY_BUNDLE_ID = org.example.MochiClip
 MACCOPY_PRIVACY_URL = https:/$()/skysliences.github.io/MacCopy/privacy.html
 #include? "Signing.local.xcconfig"

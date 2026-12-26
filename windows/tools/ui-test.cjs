@@ -7,10 +7,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'maccopy-ui-'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mochiclip-ui-'));
 const file = path.join(dir,'index.html');
 execFileSync('go',['test','-count=1','-run','^TestDocument$','.'],{
-  env:{...process.env, MACCOPY_UI_TEST_FILE:file},stdio:'inherit'
+  env:{...process.env, MOCHICLIP_UI_TEST_FILE:file},stdio:'inherit'
 });
 
 async function main(){
@@ -23,11 +23,11 @@ async function main(){
     page.on('console',msg=>{if(msg.type()==='error'){errors.push(msg.text());console.error(msg.text());}});
     page.on('request',r=>{if(/^https?:/.test(r.url())) errors.push('external request');});
     await page.addInitScript(()=>{
-      const settings={theme:'system',setup:false,consent:false,paused:false,directory:'C:\\Users\\Demo\\AppData\\Local\\MacCopy',
+      const settings={theme:'system',setup:false,consent:false,paused:false,directory:'C:\\Users\\Demo\\AppData\\Local\\MochiClip',
         text:true,rich:true,files:true,images:true,ocr:true,autoPaste:false,plain:false,shortcut:'Ctrl+Shift+C',sort:'last',
         mode:'exact',patterns:'',apps:'',daily:5000,launchAtLogin:false,showFloatingIcon:true,floatingIconSize:48,
         floatingIconTransparency:30,autoCheckUpdates:true};
-      const sample=['MacCopy · Design notes','周末旅行计划 · 订好周六的车票','https://developer.apple.com/swift/','#4254DE','核对新版图标的字体和配色','上午 10:30 在图书馆见','https://github.com/skysliences/MacCopy'];
+      const sample=['MochiClip · Design notes','周末旅行计划 · 订好周六的车票','https://developer.apple.com/swift/','#4254DE','核对新版图标的字体和配色','上午 10:30 在图书馆见','https://go.dev/doc/'];
       const times=['10:05','09:55','09:39','08:47','08:43','16:26','15:31'];
       let entries=sample.map((snippet,i)=>{
         const t = new Date(); t.setDate(t.getDate() - Number(i>4));
@@ -73,6 +73,7 @@ async function main(){
     const autoUpdate = page.getByRole('checkbox',{name:'自动检查更新',exact:true});
     assert.equal(await autoUpdate.isChecked(),true);
     assert(await page.locator('#screen').evaluate(el=>el.scrollHeight<=el.clientHeight+1));
+    assert.match(await page.locator('#welcome .brand').textContent(),/麻薯剪贴板MochiClip/);
     await screenshot('welcome');
     await autoUpdate.uncheck();
     await click('隐私政策　离线阅读');
@@ -86,6 +87,10 @@ async function main(){
     await page.mouse.move(2,2);
     await page.waitForSelector('.selected');
     await screenshot('timeline');
+    await page.click('#about');
+    assert.match(await page.locator('dialog .brand').textContent(),/麻薯剪贴板MochiClip · Windows 本地版/);
+    await screenshot('about');
+    await click('完成');
     assert.equal(await page.locator('.selected').getAttribute('id'),'item-2');
     await page.fill('#query','旧搜索');
     await page.evaluate(()=>{
@@ -99,6 +104,8 @@ async function main(){
     assert.equal(await page.locator('#query:focus').count(),1);
     await page.emulateMedia({colorScheme:'dark'});
     await page.setViewportSize({width:318,height:580});
+    assert.equal(await page.locator('header .brand').textContent(),'麻薯剪贴板');
+    assert(await page.locator('header').evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.querySelector('.brand').clientHeight<=el.clientHeight));
     await screenshot('compact');
     await page.keyboard.down('Shift');
     assert(await page.locator('footer').evaluate(el=>el.scrollWidth<=el.clientWidth+2));

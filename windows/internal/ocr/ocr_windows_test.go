@@ -11,7 +11,7 @@ import (
 )
 
 func TestWinRTString(t *testing.T) {
-	for _, want := range []string{"", "MacCopy 剪贴板 🙂"} {
+	for _, want := range []string{"", "MochiClip 剪贴板 🙂"} {
 		chars := windows.StringToUTF16(want)
 		var s uintptr
 		hr, _, _ := createString.Call(uintptr(unsafe.Pointer(&chars[0])), uintptr(len(chars)-1), uintptr(unsafe.Pointer(&s)))

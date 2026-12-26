@@ -33,7 +33,7 @@ let status = """
 </svg>
 
 """
-try write(status, to: assets + "StatusBarMenuImage.imageset/MacCopy.svg")
+try write(status, to: assets + "StatusBarMenuImage.imageset/MochiClip.svg")
 
 func render(size: Int) throws -> Data {
   let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: size, pixelsHigh: size, bitsPerSample: 8,

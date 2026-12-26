@@ -42,7 +42,7 @@ func TestAnonymousCheckAndFixedLink(t *testing.T) {
 		}
 		wantHeaders := http.Header{
 			"Accept":     {"application/vnd.github+json"},
-			"User-Agent": {"MacCopy"},
+			"User-Agent": {"MochiClip"},
 		}
 		if !reflect.DeepEqual(req.Header, wantHeaders) {
 			t.Fatalf("unexpected headers: %v", req.Header)

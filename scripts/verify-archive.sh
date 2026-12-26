@@ -3,7 +3,7 @@
 set -euo pipefail
 
 usage() {
-  echo "用法  $0 [--distribution] <MacCopy.app 或 .xcarchive 路径>"
+  echo "用法  $0 [--distribution] <MochiClip.app 或 .xcarchive 路径>"
   echo "默认允许开发签名。--distribution 仅接受已按 Mac App Store 方式签名的生产构建。"
 }
 
@@ -15,7 +15,7 @@ esac
 [[ $# == 1 ]] || { usage >&2; exit 2; }
 target="${1%/}"
 case "$target" in
-  *.xcarchive) app="$target/Products/Applications/MacCopy.app" ;;
+  *.xcarchive) app="$target/Products/Applications/MochiClip.app" ;;
   *.app) app="$target" ;;
   *) usage >&2; exit 2 ;;
 esac
@@ -92,8 +92,15 @@ def public_https(value):
 
 info = plist(required(contents / "Info.plist").read_bytes(), "Info.plist")
 bundle = info.get("CFBundleIdentifier", "")
-check(info.get("CFBundleName") == "MacCopy" and info.get("CFBundlePackageType") == "APPL",
-      "CFBundleName 应为 MacCopy，CFBundlePackageType 应为 APPL")
+check(info.get("CFBundleName") == "MochiClip" and info.get("CFBundlePackageType") == "APPL",
+      "CFBundleName 应为 MochiClip，CFBundlePackageType 应为 APPL")
+check(info.get("CFBundleDisplayName") == "MochiClip" and info.get("CFBundleExecutable") == "MochiClip",
+      "请核实 MochiClip 的显示名称与可执行文件名")
+for language, product in [("en", "MochiClip"), ("zh-Hans", "麻薯剪贴板"), ("zh-Hant", "麻薯剪貼板")]:
+    localized_name = required(resources / (language + ".lproj") / "InfoPlist.strings")
+    for key in ("CFBundleName", "CFBundleDisplayName"):
+        value = run("/usr/bin/plutil", "-extract", key, "raw", localized_name).decode().strip()
+        check(value == product, language + " " + key + " 应为 " + product)
 if not isinstance(bundle, str) or not re.fullmatch(r"[\w-]+(?:\.[\w-]+)+", bundle, re.ASCII) or bundle.lower() == "org.p0deje.maccy":
     sys.exit("错误  应用标识缺失、未展开或仍为上游标识")
 check(not any(key.startswith("SU") for key in info), "Info.plist 仍有 Sparkle 的 SU 配置")

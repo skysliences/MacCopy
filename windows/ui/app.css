@@ -110,7 +110,7 @@ dd{margin:0;overflow-wrap:anywhere;user-select:text}
 #welcome{padding:28px;display:flex;flex:1;flex-direction:column;gap:18px}
 #welcome .brand{flex:none;font-size:25px;gap:14px}
 #welcome .icon{width:68px;height:68px}
-#welcome .brand small{display:block;font:500 12px/1.4 "Microsoft YaHei UI","PingFang SC",sans-serif;margin-top:6px;letter-spacing:0}
+.brand small{display:block;font:500 12px/1.4 "Microsoft YaHei UI","PingFang SC",sans-serif;margin-top:6px;letter-spacing:0}
 .card{background:color-mix(in srgb,var(--surface) 66%,transparent);border-radius:14px;border:1px solid var(--line);padding:0 16px}
 #welcome .card{padding:0 17px;border-radius:17px}
 .option,.row{display:flex;align-items:center;gap:12px}

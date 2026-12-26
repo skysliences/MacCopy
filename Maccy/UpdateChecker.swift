@@ -60,7 +60,7 @@ private actor ReleaseFeed {
     let endpoint = "https://api.github.com/repos/skysliences/MacCopy/releases/latest"
     guard let url = URL(string: endpoint) else { throw URLError(.badURL) }
     var request = URLRequest(url: url)
-    request.setValue("MacCopy", forHTTPHeaderField: "User-Agent")
+    request.setValue("MochiClip", forHTTPHeaderField: "User-Agent")
     request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
     let (bytes, response) = try await session.bytes(for: request, delegate: NoRedirects())
     let limit = 1_048_576
@@ -164,7 +164,7 @@ final class UpdateChecker {
   private static func present(_ notice: Notice) {
     func text(_ key: String) -> String { NSLocalizedString(key, tableName: "Privacy", comment: "") }
     let alert = NSAlert()
-    alert.icon = MacCopyBrand.icon
+    alert.icon = MochiClipBrand.icon
     switch notice {
     case .available(let update, let current):
       alert.messageText = String(format: text("UpdateAvailable"), update.version)

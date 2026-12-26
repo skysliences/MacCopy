@@ -12,14 +12,15 @@ struct HeaderView: View {
     VStack(spacing: 0) {
       HStack(spacing: 6) {
         if showTitle {
-          Image(nsImage: MacCopyBrand.icon)
+          Image(nsImage: MochiClipBrand.icon)
             .resizable()
             .interpolation(.high)
             .frame(width: 32, height: 32)
             .accessibilityHidden(true)
-          Text(verbatim: "MacCopy")
+          Text(verbatim: MochiClipBrand.displayName)
             .font(.system(size: 17, weight: .bold, design: .rounded))
             .lineLimit(1)
+            .minimumScaleFactor(0.8)
             .accessibilityAddTraits(.isHeader)
           Spacer(minLength: 0)
         }

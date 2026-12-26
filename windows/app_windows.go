@@ -14,10 +14,10 @@ import (
 	"github.com/wailsapp/go-webview2/pkg/edge"
 	"golang.org/x/sys/windows"
 
-	"maccopy/internal/clipboard"
-	"maccopy/internal/history"
-	"maccopy/internal/model"
-	"maccopy/internal/ocr"
+	"mochiclip/internal/clipboard"
+	"mochiclip/internal/history"
+	"mochiclip/internal/model"
+	"mochiclip/internal/ocr"
 )
 
 type application struct {
@@ -26,6 +26,7 @@ type application struct {
 	floating                                      floatingIcon
 	hover                                         hoverState
 	updates                                       updateState
+	login                                         runKey
 	startInTray                                   bool
 	ready, visible, dialog, preview, inMenu, skip bool
 	warning                                       string
@@ -60,7 +61,7 @@ type imageJob struct {
 
 func openLocal(dir string) (*history.Store, error) {
 	if !filepath.IsAbs(dir) || len(filepath.VolumeName(dir)) != 2 || strings.ContainsAny(dir[2:], ":*?") {
-		return nil, errors.New(`请使用本地绝对路径，例如 D:\MacCopy`)
+		return nil, errors.New(`请使用本地绝对路径，例如 D:\MochiClip`)
 	}
 	drive := windows.GetDriveType(wide(filepath.VolumeName(dir) + `\`))
 	if drive != windows.DRIVE_FIXED && drive != windows.DRIVE_REMOVABLE && drive != windows.DRIVE_RAMDISK {
@@ -185,7 +186,7 @@ func (a *application) apply(s settings) (err error) {
 		if pathErr != nil {
 			return pathErr
 		}
-		undo, changeErr := changeLogin(userRun, exe, s.LaunchAtLogin)
+		undo, changeErr := changeLogin(a.login, exe, s.LaunchAtLogin)
 		if changeErr != nil {
 			return fmt.Errorf("无法更改开机启动，%w", changeErr)
 		}

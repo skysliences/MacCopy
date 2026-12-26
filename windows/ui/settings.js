@@ -1,21 +1,21 @@
 function logo(subtitle) {
   const wrap = make('div','brand drag');
-  const title = make('div','','MacCopy');
+  const title = make('div','','麻薯剪贴板');
   if (subtitle) title.append(make('small','',subtitle));
   wrap.append(document.querySelector('.icon').cloneNode(),title);
   return wrap;
 }
 function privacy() {
   const p = make('div');
-  p.append(make('p','','只有在你授权后，MacCopy 才会记录新复制的内容。历史、搜索索引、来源程序、时间和次数保存在本机的 SQLite 数据库中。文件只保存路径。'),
+  p.append(make('p','','只有在你授权后，麻薯剪贴板才会记录新复制的内容。历史、搜索索引、来源程序、时间和次数保存在本机的 SQLite 数据库中。文件只保存路径。'),
     make('p','','应用不上传历史。Windows 系统剪贴板、云盘文件夹和其他软件的同步由各自设置控制。请把数据库放在仅你能访问、未开启同步的目录中。'),
-    make('p','','自动检查更新默认开启。完成首次设置后，MacCopy 每天向 GitHub 查询公开版本信息，在本机比较版本。GitHub 会收到你的 IP 地址。检查时不会发送剪贴板内容、当前版本、设备型号、设备标识或设置。可在“通用”中关闭自动检查或手动检查。点击“查看更新”后才会打开发布页。'),
+    make('p','','自动检查更新默认开启。完成首次设置后，麻薯剪贴板每天向 GitHub 查询公开版本信息，在本机比较版本。GitHub 会收到你的 IP 地址。检查时不会发送剪贴板内容、当前版本、设备型号、设备标识或设置。可在“通用”中关闭自动检查或手动检查。点击“查看更新”后才会打开发布页。'),
     make('p','','没有保密标记的密码也可能被记录。复制前可暂停记录，或在设置中忽略指定程序和内容。按住 Shift 点击“全部清除”可删除当前库的所有记录，不会清空系统剪贴板。'));
   promptBox('隐私说明',p,'知道了');
 }
 function about() {
   const p = make('div');
-  p.append(logo('Windows 本地版 · {{VERSION}}'),
+  p.append(logo('MochiClip · Windows 本地版 · {{VERSION}}'),
     make('p','',cfg.shortcut + ' 打开历史，输入关键词搜索，按回车复制。\nAlt+P 置顶，Ctrl+空格预览，F2 编辑，Alt+Delete 删除。\n按住 Ctrl 或 Shift 多选，回车后依次按 Ctrl+V 粘贴。'),
     make('p','note','基于 Alex Rodionov 和社区贡献者的 Maccy 开发，采用 MIT 许可。许可和第三方声明随发行包提供。'));
   promptBox('关于',p,'完成');
@@ -34,7 +34,7 @@ function welcome() {
   consent.type = 'checkbox';
   consent.id = 'consent';
   top.append(make('b','','记录剪贴板历史'),make('span','spacer'),consent);
-  text.append(top,make('p','','运行时保存新复制的文本、图片、文件引用，以及来源应用和复制时间。MacCopy 会在本机建立可搜索的明文索引。'));
+  text.append(top,make('p','','运行时保存新复制的文本、图片、文件引用，以及来源应用和复制时间。麻薯剪贴板会在本机建立可搜索的明文索引。'));
   const tile = make('span','tile');
   tile.append(icon('files'));
   record.append(tile,text);
@@ -83,7 +83,7 @@ function welcome() {
     } finally { next.disabled = false; }
   },'primary');
   bottom.append(button('隐私政策　离线阅读',privacy,'linkButton'),make('span','spacer'),next);
-  box.append(logo('选择要保存的内容和存储位置'),card,
+  box.append(logo('MochiClip · 选择要保存的内容和存储位置'),card,
     make('p','note','没有保密标记的密码和敏感文字也可能被保存。复制前可暂停记录，或在设置中忽略指定应用。你可以随时在“隐私”中更改授权。'),bottom);
   $('screen').replaceChildren(box);
 }

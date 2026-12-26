@@ -34,13 +34,13 @@ extension SharedStateTests {
       }
       let start = Calendar.current.startOfDay(for: Date.now)
       let samples = [
-        ("MacCopy · Design notes", 0, 605),
+        ("MochiClip · Design notes", 0, 605),
         ("周末旅行计划 · 订好周六的车票", 0, 595),
         ("https://developer.apple.com/swiftui/", 0, 574),
         ("#4254DE", 0, 527),
         ("核对新版图标的字体和配色", 0, 523),
         ("上午 10:30 在图书馆见", -1, 986),
-        ("https://github.com/skysliences/MacCopy", -1, 931),
+        ("https://www.example.com/notes", -1, 931),
         ("A page from the archive", -12, 488)
       ]
       for (index, sample) in samples.enumerated() {

@@ -602,7 +602,7 @@ class MaccyUITests: XCTestCase {
     guard let bundleID,
           let pid = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID)
             .max(by: { ($0.launchDate ?? .distantPast) < ($1.launchDate ?? .distantPast) })?.processIdentifier else {
-      XCTFail("Maccy is not running")
+      XCTFail("MochiClip is not running")
       return
     }
 
@@ -614,7 +614,7 @@ class MaccyUITests: XCTestCase {
       statusItem = axStatusItem(of: appElement)
     }
     guard let statusItem else {
-      XCTFail("Maccy has no status item exposed via accessibility")
+      XCTFail("MochiClip has no status item exposed via accessibility")
       return
     }
 
@@ -668,13 +668,13 @@ class MaccyUITests: XCTestCase {
 
   private func waitUntilPoppedUp() {
     if !app.dialogs.firstMatch.waitForExistence(timeout: 3) {
-      XCTFail("Maccy did not pop up")
+      XCTFail("MochiClip did not pop up")
     }
   }
 
   private func assertPopupDismissed() {
     if !app.dialogs.firstMatch.waitForNonExistence(timeout: 3) {
-      XCTFail("Maccy did not dismiss")
+      XCTFail("MochiClip did not dismiss")
     }
   }
 
@@ -733,7 +733,7 @@ class MaccyUITests: XCTestCase {
     waitTillClipboardCheck()
   }
 
-  // Default interval for Maccy to check clipboard is 1 second
+  // Default interval for MochiClip to check clipboard is 1 second
   private func waitTillClipboardCheck() {
     usleep(1_500_000)
   }

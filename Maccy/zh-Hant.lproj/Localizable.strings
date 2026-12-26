@@ -19,7 +19,7 @@
 "system_settings_pane" = "「隱私權與安全性」";
 "system_preferences_name" = "「系統偏好設定」";
 "system_preferences_pane" = "「安全性和隱私權」";
-"status_item_accessibility_label" = "MacCopy — 剪貼簿歷史記錄";
+"status_item_accessibility_label" = "麻薯剪貼板 — 歷史記錄";
 "status_item_disabled_accessibility_suffix" = "已暫停";
 "search_clear_accessibility_label" = "清除搜尋";
 "history_item_pin_action" = "固定";
@@ -30,3 +30,23 @@
 "history_item_image_accessibility_label_no_app" = "影像，%d×%d";
 "history_item_image_accessibility_generic" = "影像";
 "toolbar_remove_paste_stack_action" = "停止貼上堆疊";
+"Based on Maccy · MIT License" = "基於 Maccy · MIT 授權條款";
+
+/* Shortcuts */
+"Clear Clipboard History" = "清除剪貼簿歷史記錄";
+"Clears all MochiClip clipboard history except for pinned items." = "清除麻薯剪貼板的所有歷史記錄，保留釘選項目。";
+"Delete Item from Clipboard History" = "刪除剪貼簿歷史記錄";
+"Deletes an item from MochiClip clipboard history." = "從麻薯剪貼板中刪除一筆歷史記錄。";
+"Get Item from Clipboard History" = "取得剪貼簿歷史記錄";
+"Gets an item from MochiClip clipboard history.\nThe returned item can be used to access its plain/rich/HTML text, image contents or file location." = "從麻薯剪貼板中取得一筆歷史記錄。\n可以從中讀取純文字、格式化文字、HTML 文字、影像或檔案位置。";
+"Select Item in Clipboard History" = "選取剪貼簿歷史記錄";
+"Selects an item in MochiClip clipboard history.\nDepending on MochiClip settings, it might trigger pasting of the selected item." = "在麻薯剪貼板中選取一筆歷史記錄。\n若已開啟自動貼上，也會貼上所選內容。";
+"Clipboard item not found" = "找不到剪貼簿記錄";
+"Clipboard item" = "剪貼簿記錄";
+"Selected" = "已選取";
+"Number" = "序號";
+"What is the number of the item?" = "記錄的序號是多少？";
+"File" = "檔案";
+"Image" = "影像";
+"Text" = "文字";
+"Rich Text" = "格式化文字";

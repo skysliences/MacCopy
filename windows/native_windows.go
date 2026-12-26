@@ -13,7 +13,7 @@ import (
 	"github.com/wailsapp/go-webview2/pkg/edge"
 	"golang.org/x/sys/windows"
 
-	"maccopy/internal/clipboard"
+	"mochiclip/internal/clipboard"
 )
 
 // Both supported Windows architectures use the 64-bit Win32 ABI.
@@ -73,7 +73,8 @@ var (
 )
 
 const (
-	className = "MacCopy.Local.HistoryWindow"
+	// Keep the class and mutex shared with older installs so that only one process records history.
+	className = legacyName + ".Local.HistoryWindow"
 	wmTask    = 0x8001
 	wmTray    = 0x8002
 	wmShow    = 0x8003
@@ -81,7 +82,7 @@ const (
 )
 
 func wide(s string) *uint16     { p, _ := windows.UTF16PtrFromString(s); return p }
-func messageBox(message string) { windows.MessageBox(0, wide(message), wide("MacCopy"), 0x10010) }
+func messageBox(message string) { windows.MessageBox(0, wide(message), wide(displayName), 0x10010) }
 
 func main() {
 	runtime.LockOSThread()
@@ -92,7 +93,7 @@ func main() {
 
 func run() error {
 	atLogin := loginLaunch(os.Args[1:])
-	mutex, err := windows.CreateMutex(nil, false, wide(`Local\MacCopy.Local.HistoryWindow`))
+	mutex, err := windows.CreateMutex(nil, false, wide(`Local\`+className))
 	if mutex != 0 {
 		defer windows.CloseHandle(mutex)
 	}
@@ -117,20 +118,19 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	app, err := newApp(filepath.Join(base, "MacCopy"))
+	app, err := newApp(settingsRoot(base))
 	if err != nil {
 		return err
 	}
 	defer app.shutdown()
 	app.startInTray = atLogin && app.cfg.Setup
-	if cmd, readErr := userRun.read(); readErr != nil {
-		app.warning = "无法读取开机启动设置，" + readErr.Error()
-	} else {
-		exe, err := os.Executable()
-		if err != nil {
-			return err
-		}
-		app.cfg.LaunchAtLogin = strings.EqualFold(cmd, loginCommand(exe))
+	exe, err := os.Executable()
+	if err != nil {
+		return err
+	}
+	app.login, app.cfg.LaunchAtLogin, err = resolveLogin(userRun, exe, app.cfg.LaunchAtLogin)
+	if err != nil {
+		app.warning = "无法同步开机启动设置，" + err.Error()
 	}
 	if err = app.createWindow(); err != nil {
 		return err
@@ -190,7 +190,7 @@ func (a *application) createWindow() error {
 		return err
 	}
 	// WS_EX_TOOLWINDOW, WS_POPUP | WS_CLIPCHILDREN. The panel lives in the tray.
-	h, _, err := user.NewProc("CreateWindowExW").Call(0x80, uintptr(unsafe.Pointer(c.name)), uintptr(unsafe.Pointer(wide("MacCopy"))), 0x82000000, 0, 0, 450, 580, 0, 0, c.instance, 0)
+	h, _, err := user.NewProc("CreateWindowExW").Call(0x80, uintptr(unsafe.Pointer(c.name)), uintptr(unsafe.Pointer(wide(displayName))), 0x82000000, 0, 0, 450, 580, 0, 0, c.instance, 0)
 	if h == 0 {
 		return err
 	}
@@ -374,7 +374,7 @@ func (a *application) chooseFolder() (string, error) {
 		image           int32
 	}
 	var display, path [windows.MAX_PATH]uint16
-	info := browseInfo{owner: a.hwnd, display: &display[0], title: wide("选择 MacCopy 本地历史目录"), flags: 0x51}
+	info := browseInfo{owner: a.hwnd, display: &display[0], title: wide("选择麻薯剪贴板的本地历史目录"), flags: 0x51}
 	shell := windows.NewLazySystemDLL("shell32.dll")
 	pidl, _, _ := shell.NewProc("SHBrowseForFolderW").Call(uintptr(unsafe.Pointer(&info)))
 	if pidl == 0 {
@@ -525,7 +525,7 @@ func (a *application) tray(operation uintptr) bool {
 	if a.cfg.recording() {
 		status = "记录中"
 	}
-	tip, _ := windows.UTF16FromString("MacCopy · " + status + "  " + a.cfg.Shortcut)
+	tip, _ := windows.UTF16FromString(displayName + " · " + status + "  " + a.cfg.Shortcut)
 	copy(d.tip[:], tip)
 	ok, _, _ := notifyIcon.Call(operation, uintptr(unsafe.Pointer(&d)))
 	return ok != 0
@@ -540,7 +540,7 @@ func (a *application) menu() {
 	add := func(id uintptr, label string) {
 		user.NewProc("AppendMenuW").Call(menu, 0, id, uintptr(unsafe.Pointer(wide(label))))
 	}
-	add(1, "打开 MacCopy\t"+a.cfg.Shortcut)
+	add(1, "打开麻薯剪贴板\t"+a.cfg.Shortcut)
 	if a.cfg.recording() {
 		add(2, "暂停记录")
 		add(3, "忽略下一次复制")

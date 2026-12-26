@@ -17,7 +17,7 @@ import (
 	"time"
 	_ "time/tzdata"
 
-	"maccopy/internal/model"
+	"mochiclip/internal/model"
 )
 
 func check(t *testing.T, err error) {

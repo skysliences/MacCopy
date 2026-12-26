@@ -1,4 +1,4 @@
-name: Release MacCopy
+name: Release MochiClip
 
 on:
   push:
@@ -84,7 +84,7 @@ jobs:
           test "$VERSION" = "$WINDOWS_VERSION"
           test "$VERSION" = "$MACOS_VERSION"
           mkdir dist
-          cp windows/MacCopy-Windows-{x64,ARM64}.zip macos/MacCopy-macOS-Universal.{dmg,zip} dist/
+          cp windows/MochiClip-Windows-{x64,ARM64}.zip macos/MochiClip-macOS-Universal.{dmg,zip} dist/
           (cd dist && sha256sum *.zip *.dmg > SHA256SUMS.txt)
           export LC_ALL=C
           sort windows/SHA256SUMS.txt macos/SHA256SUMS.txt > expected.txt
@@ -101,9 +101,13 @@ jobs:
           set -euo pipefail
           test "$GITHUB_REF_NAME" = "v$VERSION"
           cat > notes.md <<'NOTES'
+          从 v1.0.3 起，MacCopy 更名为 **MochiClip（麻薯剪贴板）**。从旧版升级时，请先退出 MacCopy，再打开新版。原有的本地历史和设置可以继续使用。
+
           ## Windows 10 / 11
 
-          Intel 和 AMD 电脑请选择 **x64**，Windows on ARM 设备请选择 **ARM64**。解压后运行 `MacCopy.exe`。程序未签名，需要 Microsoft Edge WebView2 运行时。
+          Intel 和 AMD 电脑请选择 **x64**，Windows on ARM 设备请选择 **ARM64**。解压后运行 `MochiClip.exe`。程序未签名，需要 Microsoft Edge WebView2 运行时。
+
+          如果旧版已启用开机启动，请将新版解压到原程序目录，运行一次 `MochiClip.exe` 以更新启动项。
 
           ## macOS 14 及以上
 
@@ -112,5 +116,5 @@ jobs:
           两个平台都在本机保存剪贴板历史，不使用 iCloud 同步。`SHA256SUMS.txt` 包含以上四个文件的 SHA-256 校验值。
           NOTES
           gh release create "$GITHUB_REF_NAME" --verify-tag \
-            --title "MacCopy $GITHUB_REF_NAME" --notes-file notes.md \
-            MacCopy-Windows-{x64,ARM64}.zip MacCopy-macOS-Universal.{dmg,zip} SHA256SUMS.txt
+            --title "MochiClip $GITHUB_REF_NAME" --notes-file notes.md \
+            MochiClip-Windows-{x64,ARM64}.zip MochiClip-macOS-Universal.{dmg,zip} SHA256SUMS.txt

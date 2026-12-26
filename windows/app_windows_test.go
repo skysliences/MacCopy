@@ -7,7 +7,7 @@ import (
 	"time"
 	"unsafe"
 
-	"maccopy/internal/model"
+	"mochiclip/internal/model"
 )
 
 func TestShellTypes(t *testing.T) {
